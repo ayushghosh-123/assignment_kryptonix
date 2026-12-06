@@ -252,10 +252,10 @@ export default function ProductDetailPage() {
         </div>
       </nav>
 
-      {/* Main 60/40 Amazon × Editorial Product Showcase */}
-      <div className="grid lg:grid-cols-12 border border-[#D6D4CC] bg-white">
+      {/* Main 60/40 Product Showcase */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#D6D4CC] bg-white">
         {/* Left Gallery Panel (7/12) */}
-        <div className="lg:col-span-7 bg-[#F7F6F2]/60 border-b lg:border-b-0 lg:border-r border-[#D6D4CC] p-4 sm:p-8 flex flex-col gap-5">
+        <div className="lg:col-span-7 min-w-0 bg-[#F7F6F2]/60 border-b lg:border-b-0 lg:border-r border-[#D6D4CC] p-4 sm:p-8 flex flex-col gap-5">
           <div className="flex flex-col-reverse sm:flex-row gap-4">
             {/* Thumbnail Rail */}
             {galleryImages.length > 1 && (
@@ -346,7 +346,7 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Right Sticky Buy Box Panel (5/12) */}
-        <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 min-w-0 p-6 sm:p-8 flex flex-col justify-between">
           <div className="space-y-6">
             {/* Header & Rating */}
             <div>
@@ -602,31 +602,31 @@ export default function ProductDetailPage() {
               <span className="font-mono-tech uppercase font-semibold text-[#141413]">
                 48h Dispatch
               </span>
-              <span className="text-[#71716D]">Kolkata studio</span>
+              <span className="text-[#71716D]">Ships from Kolkata</span>
             </div>
             <div className="flex flex-col gap-1">
               <RotateCcw className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <span className="font-mono-tech uppercase font-semibold text-[#141413]">
                 14-Day Return
               </span>
-              <span className="text-[#71716D]">Easy exchange</span>
+              <span className="text-[#71716D]">Easy exchanges</span>
             </div>
             <div className="flex flex-col gap-1">
               <ShieldCheck className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <span className="font-mono-tech uppercase font-semibold text-[#141413]">
                 Razorpay Safe
               </span>
-              <span className="text-[#71716D]">Verified checkout</span>
+              <span className="text-[#71716D]">UPI &amp; cards</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Product Explanation, Key Highlights & Technical Specification Table */}
-      <section className="grid lg:grid-cols-12 border border-[#D6D4CC] bg-white">
-        <div className="lg:col-span-6 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#D6D4CC]">
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            01 // DETAILED OVERVIEW
+      <section className="grid grid-cols-1 lg:grid-cols-12 border border-[#D6D4CC] bg-white">
+        <div className="lg:col-span-6 min-w-0 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#D6D4CC]">
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            01 · Overview
           </span>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-[#141413]">
             Design &amp; Key Highlights
@@ -647,9 +647,9 @@ export default function ProductDetailPage() {
           </ul>
         </div>
 
-        <div className="lg:col-span-6 p-6 sm:p-10 bg-[#F7F6F2]/40">
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            02 // PARAMETERS &amp; SPECS
+        <div className="lg:col-span-6 min-w-0 p-6 sm:p-10 bg-[#F7F6F2]/40">
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            02 · Specifications
           </span>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-[#141413]">
             Technical Specifications
@@ -693,8 +693,8 @@ export default function ProductDetailPage() {
         <section id="reviews" className="border border-[#D6D4CC] bg-white p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
             <div>
-              <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-                03 // VERIFIED FEEDBACK
+              <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+                03 · Verified Buyers
               </span>
               <h2 className="mt-1 font-display text-2xl font-bold text-[#141413]">
                 Customer Reviews ({details.reviewCount})
@@ -751,11 +751,11 @@ export default function ProductDetailPage() {
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#D6D4CC] pb-4">
             <div>
-              <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-                COMPLETE THE SETUP
+              <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+                Pairs Well With
               </span>
               <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#141413]">
-                Related Studio Releases
+                You May Also Need
               </h2>
             </div>
             <Link

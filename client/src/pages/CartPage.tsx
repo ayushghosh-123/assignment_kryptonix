@@ -67,8 +67,8 @@ export default function CartPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b border-[#D6D4CC]">
         <div>
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            SELECTION // BAG LEDGER
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Your Bag
           </span>
           <h1 className="mt-1 font-display text-3xl font-bold text-[#141413]">
             Shopping Bag ({String(cart.totalItems || 0).padStart(2, '0')})
@@ -80,8 +80,8 @@ export default function CartPage() {
         </Button>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-8 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 min-w-0 space-y-3">
           {items.map(({ product, quantity, lineTotal }) => {
             const productId = product.id || product._id || '';
             return (
@@ -110,9 +110,14 @@ export default function CartPage() {
                   >
                     {product.name}
                   </Link>
-                  <p className="text-xs font-mono-tech text-[#71716D] mt-1">
-                    UNIT: {formatCurrency(product.price)} · LINE: {formatCurrency(lineTotal)}
-                  </p>
+                  <div className="flex items-baseline justify-between gap-3 mt-1">
+                    <span className="text-xs font-mono-tech text-[#71716D]">
+                      {formatCurrency(product.price)} each
+                    </span>
+                    <span className="text-sm font-mono-tech font-bold text-[#141413]">
+                      {formatCurrency(lineTotal)}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-5 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#EAE8E0]">
@@ -155,18 +160,18 @@ export default function CartPage() {
           })}
         </div>
 
-        <aside className="lg:col-span-4 bg-white border border-[#D6D4CC] p-6 h-fit sticky top-24">
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
-            ORDER SUMMARY
+        <aside className="lg:col-span-4 min-w-0 bg-white border border-[#D6D4CC] p-6 h-fit lg:sticky lg:top-24">
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Order Summary
           </span>
           <h2 className="font-display text-xl font-bold text-[#141413] mt-1 mb-5">
-            Totals &amp; Dispatch
+            Bag Total
           </h2>
 
           <div className="mb-5 p-3 bg-[#F7F6F2] border border-[#D6D4CC] text-[11px] font-mono-tech uppercase tracking-wider text-[#141413]">
             {remainingForFreeShipping === 0
-              ? 'Complimentary courier shipping applied'
-              : `Add ${formatCurrency(remainingForFreeShipping)} more for priority courier`}
+              ? 'Complimentary express shipping unlocked'
+              : `Add ${formatCurrency(remainingForFreeShipping)} more for free express shipping`}
           </div>
 
           <div className="space-y-3 text-sm border-b border-[#D6D4CC] pb-4">
@@ -198,7 +203,7 @@ export default function CartPage() {
 
           <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#E84C2B]" aria-hidden="true" />
-            Razorpay Server-Verified Totals
+            Protected UPI, Cards &amp; Netbanking
           </p>
         </aside>
       </div>

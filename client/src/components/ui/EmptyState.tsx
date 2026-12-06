@@ -11,8 +11,8 @@ interface EmptyStateProps {
 }
 
 export default function EmptyState({
-  title = 'Nothing recorded yet',
-  description = 'Try adjusting your filters or explore available releases in the catalog.',
+  title = 'Nothing here yet',
+  description = 'Try adjusting your filters or explore available items in the catalog.',
   actionLabel,
   actionTo,
   onAction,
@@ -22,8 +22,8 @@ export default function EmptyState({
       <div className="w-12 h-12 border border-[#D6D4CC] bg-[#F7F6F2] text-[#4A4A46] flex items-center justify-center mx-auto mb-5">
         <PackageOpen className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
       </div>
-      <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
-        PATTERN // EMPTY RECORD
+      <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+        No Items Found
       </span>
       <h3 className="mt-1.5 font-display text-xl font-bold text-[#141413]">{title}</h3>
       <p className="mt-2 text-sm text-[#4A4A46] leading-relaxed">{description}</p>

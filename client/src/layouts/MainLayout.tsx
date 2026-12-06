@@ -33,8 +33,8 @@ export default function MainLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141413]">
-      <div className="bg-[#141413] text-[#F7F6F2] border-b border-[#2D2D2A] text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-widest py-2 px-4 text-center">
-        PATTERN // ARCHITECTURAL APPAREL &amp; OBJECTS — COMPLIMENTARY SHIPPING OVER ₹2,999
+      <div className="bg-[#141413] text-[#F7F6F2] border-b border-[#2D2D2A] text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-[0.14em] py-2 px-4 text-center">
+        PATTERN — COMPLIMENTARY INDIA SHIPPING ON ORDERS OVER ₹2,999
       </div>
 
       <header
@@ -253,31 +253,32 @@ export default function MainLayout() {
       <footer className="bg-[#141413] text-[#F7F6F2] border-t border-[#2D2D2A] mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-3 gap-10 text-xs font-mono-tech uppercase tracking-wider">
           <div>
-            <p className="font-display text-lg font-bold tracking-tight text-white">PATTERN // STUDIO</p>
+            <p className="font-display text-lg font-bold tracking-tight text-white">PATTERN</p>
             <p className="mt-3 text-[#9E9C95] leading-relaxed normal-case font-sans text-sm max-w-xs">
-              Architectural apparel, precision desk objects, and enduring everyday essentials crafted in numbered editions.
+              Everyday essentials crafted in anodized aluminum, Australian merino, 900D ripstop, and glazed stoneware.
             </p>
           </div>
           <div className="space-y-2.5 text-[#B8B6AE]">
-            <p className="text-white mb-3">Navigation</p>
+            <p className="text-white mb-3">Storefront</p>
             {user ? (
               <>
                 <Link to="/products" className="block hover:text-[#E84C2B] transition-colors">Catalog</Link>
                 <Link to="/cart" className="block hover:text-[#E84C2B] transition-colors">Shopping Bag</Link>
-                <Link to="/account/orders" className="block hover:text-[#E84C2B] transition-colors">Order Tracking</Link>
-                <Link to="/account" className="block hover:text-[#E84C2B] transition-colors">Account Dossier</Link>
+                <Link to="/account/orders" className="block hover:text-[#E84C2B] transition-colors">My Orders</Link>
+                <Link to="/account" className="block hover:text-[#E84C2B] transition-colors">My Account</Link>
               </>
             ) : (
               <>
-                <Link to="/login" className="block hover:text-[#E84C2B] transition-colors">Member Login</Link>
-                <Link to="/register" className="block hover:text-[#E84C2B] transition-colors">Register Account</Link>
+                <Link to="/login" className="block hover:text-[#E84C2B] transition-colors">Sign In</Link>
+                <Link to="/register" className="block hover:text-[#E84C2B] transition-colors">Create Account</Link>
               </>
             )}
           </div>
           <div className="space-y-2.5 text-[#B8B6AE]">
-            <p className="text-white mb-3">Specifications</p>
-            <p>JWT HTTP-Only Cookie Sessions</p>
-            <p>Razorpay Test-Mode Checkout</p>
+            <p className="text-white mb-3">Customer Care</p>
+            <p>24–48h Tracked India Dispatch</p>
+            <p>UPI, Cards &amp; Netbanking via Razorpay</p>
+            <p>14-Day Unworn Exchanges</p>
             <p className="pt-2 text-[#71716D]">© {new Date().getFullYear()} PATTERN COMMERCE</p>
           </div>
         </div>

@@ -65,14 +65,14 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
         <div>
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            INVENTORY // CATALOG
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Catalog Inventory
           </span>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#141413]">
             Product Management
           </h1>
           <p className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D] mt-1">
-            {products.length} REGISTERED SKU(S)
+            {String(products.length).padStart(2, '0')} Active {products.length === 1 ? 'Product' : 'Products'}
           </p>
         </div>
         <Link to="/admin/products/new">
@@ -97,7 +97,7 @@ export default function AdminProductsPage() {
               <thead className="bg-[#F7F6F2] text-[#71716D] text-[10px] font-mono-tech uppercase tracking-widest border-b border-[#D6D4CC]">
                 <tr>
                   <th className="px-6 py-3">Product</th>
-                  <th className="px-6 py-3">Discipline</th>
+                  <th className="px-6 py-3">Category</th>
                   <th className="px-6 py-3">Price</th>
                   <th className="px-6 py-3">Stock</th>
                   <th className="px-6 py-3 text-right">Actions</th>

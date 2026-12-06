@@ -112,19 +112,20 @@ export default function ProductsPage() {
       <div className="border-b border-[#D6D4CC] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-              INDEX // COLLECTION ARCHIVE
+            <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+              Catalog // All Objects
             </span>
             <h1 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
-              Product Catalog
+              All Products
             </h1>
             <p className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D] mt-2">
-              {String(pagination.total).padStart(2, '0')} AVAILABLE EDITION(S)
-              {isShowcaseMode ? ' · STUDIO SHOWCASE' : ''}
+              {String(pagination.total).padStart(2, '0')}{' '}
+              {pagination.total === 1 ? 'Product' : 'Products'} Available · GST Inclusive Pricing
+              {isShowcaseMode ? ' · Studio Showcase' : ''}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             <div className="relative w-full sm:w-60">
               <Search className="w-4 h-4 text-[#71716D] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <label className="sr-only" htmlFor="product-search">
@@ -138,12 +139,12 @@ export default function ProductsPage() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                placeholder="Search title or spec..."
+                placeholder="Search products or specs..."
                 className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/60 pl-9 pr-3 py-2 text-sm focus:bg-white focus:border-[#141413] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center border border-[#D6D4CC] bg-[#F7F6F2]/60">
+            <div className="flex items-center border border-[#D6D4CC] bg-[#F7F6F2]/60 min-w-0">
               <input
                 aria-label="Minimum price"
                 type="number"
@@ -154,7 +155,7 @@ export default function ProductsPage() {
                   setPage(1);
                 }}
                 placeholder="Min ₹"
-                className="w-24 bg-transparent px-3 py-2 text-xs font-mono-tech focus:bg-white focus:outline-none"
+                className="w-22 sm:w-24 bg-transparent px-3 py-2 text-xs font-mono-tech focus:bg-white focus:outline-none"
               />
               <span className="text-[#71716D] text-xs">—</span>
               <input
@@ -167,7 +168,7 @@ export default function ProductsPage() {
                   setPage(1);
                 }}
                 placeholder="Max ₹"
-                className="w-24 bg-transparent px-3 py-2 text-xs font-mono-tech focus:bg-white focus:outline-none"
+                className="w-22 sm:w-24 bg-transparent px-3 py-2 text-xs font-mono-tech focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -188,7 +189,7 @@ export default function ProductsPage() {
                 <option value="-createdAt">Newest</option>
                 <option value="price">Price: Low → High</option>
                 <option value="-price">Price: High → Low</option>
-                <option value="name">Alpha: A → Z</option>
+                <option value="name">Name: A → Z</option>
               </select>
             </div>
 
@@ -232,8 +233,8 @@ export default function ProductsPage() {
           <CardSkeleton count={8} />
         ) : products.length === 0 ? (
           <EmptyState
-            title="No matching pieces found"
-            description="Try clearing your search terms or selecting another discipline filter."
+            title="No matching products"
+            description="Try adjusting your price range or clearing your selected category filter."
             actionLabel="Reset All Filters"
             onAction={resetAllFilters}
           />

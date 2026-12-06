@@ -75,14 +75,14 @@ export default function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
         <div>
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            FULFILLMENT // LEDGER
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Fulfillment
           </span>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#141413]">
             Order Management
           </h1>
           <p className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D] mt-1">
-            Inspect customer orders &amp; advance fulfillment status
+            Review customer orders and update dispatch stages
           </p>
         </div>
 

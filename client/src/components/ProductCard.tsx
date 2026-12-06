@@ -112,7 +112,6 @@ export default function ProductCard({ product, index }: ProductCardProps) {
             whileHover={{ scale: 1.04 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="w-full h-full object-cover"
-            loading="lazy"
           />
 
           <div className="absolute top-3 left-3 flex flex-col gap-1.5">
@@ -121,12 +120,12 @@ export default function ProductCard({ product, index }: ProductCardProps) {
                 Out of Stock
               </span>
             ) : lowStock ? (
-              <span className="px-2.5 py-1 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-widest">
+              <span className="px-2 py-0.5 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-wider">
                 Low Stock
               </span>
             ) : discountPct >= 15 ? (
-              <span className="px-2.5 py-1 bg-[#141413] text-[#F7F6F2] text-[10px] font-mono-tech uppercase tracking-widest">
-                -{discountPct}% Value
+              <span className="px-2 py-0.5 bg-[#141413] text-[#F7F6F2] text-[10px] font-mono-tech uppercase tracking-wider">
+                {discountPct}% Off
               </span>
             ) : null}
           </div>
@@ -190,8 +189,8 @@ export default function ProductCard({ product, index }: ProductCardProps) {
               {activeColor?.name}
             </span>
           </div>
-          <p className="text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-            {details.colors.length} Colours · {details.options.length} {details.optionLabel} Options
+          <p className="text-[11px] font-mono-tech text-[#71716D]">
+            {details.colors.length} finishes · {details.options.length} {details.optionLabel.toLowerCase()} choices
           </p>
         </div>
 

@@ -147,11 +147,11 @@ export default function AdminProductFormPage() {
       </Link>
 
       <div className="mt-4 pb-6 mb-6 border-b border-[#D6D4CC]">
-        <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-          CATALOG // {isEdit ? 'EDIT RECORD' : 'NEW RELEASE'}
+        <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+          Catalog · {isEdit ? 'Edit Product' : 'Add Product'}
         </span>
         <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#141413]">
-          {isEdit ? 'Edit Product' : 'Create New Product'}
+          {isEdit ? 'Edit Product' : 'Add New Product'}
         </h1>
       </div>
 

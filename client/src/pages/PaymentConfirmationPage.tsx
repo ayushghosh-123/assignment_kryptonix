@@ -15,9 +15,9 @@ export default function PaymentConfirmationPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-14">
         <EmptyState
-          title="No recent payment confirmation"
-          description="View your complete order ledger to inspect past purchases and receipts."
-          actionLabel="View Order History"
+          title="No recent confirmation"
+          description="Visit your order history to inspect past purchases, tracking statuses, and receipts."
+          actionLabel="View My Orders"
           actionTo="/account/orders"
         />
       </div>
@@ -31,22 +31,30 @@ export default function PaymentConfirmationPage() {
           <Check className="w-7 h-7" strokeWidth={2} aria-hidden="true" />
         </div>
 
-        <Badge variant="success">Payment Verified</Badge>
+        <Badge variant="success">Payment Confirmed</Badge>
         <h1 className="mt-4 font-display text-2xl sm:text-3xl font-bold text-[#141413]">
-          Order Confirmed
+          Thank you — your order is confirmed.
         </h1>
         <p className="mt-2 text-sm text-[#4A4A46]">
-          Reference <span className="font-mono-tech font-semibold text-[#141413]">{order._id}</span> recorded on {formatDate(order.createdAt)}.
+          Order <span className="font-mono-tech font-semibold text-[#141413]">#{order._id.slice(-8).toUpperCase()}</span> placed on {formatDate(order.createdAt)}. We&apos;ll prepare your items for dispatch within 24–48 hours.
         </p>
 
         <div className="mt-8 bg-[#F7F6F2] border border-[#D6D4CC] p-5 text-left text-sm space-y-3">
-          <div className="flex items-center gap-2 pb-2.5 border-b border-[#D6D4CC] text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
+          <div className="flex items-center gap-2 pb-2.5 border-b border-[#D6D4CC] text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
             <Receipt className="w-3.5 h-3.5 text-[#E84C2B]" aria-hidden="true" />
-            Digital Receipt Ledger
+            Order &amp; Payment Summary
           </div>
           <div className="flex justify-between gap-4">
             <span className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D]">
-              Razorpay Payment ID
+              Order ID
+            </span>
+            <span className="font-mono-tech text-xs text-[#141413] break-all">
+              {order._id}
+            </span>
+          </div>
+          <div className="flex justify-between gap-4">
+            <span className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D]">
+              Payment Reference
             </span>
             <span className="font-mono-tech text-xs text-[#141413] break-all">
               {payment?.razorpayPaymentId || '—'}
@@ -54,7 +62,7 @@ export default function PaymentConfirmationPage() {
           </div>
           <div className="flex justify-between gap-4">
             <span className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D]">
-              Amount Paid
+              Total Paid
             </span>
             <span className="font-mono-tech font-bold text-[#141413]">
               {formatCurrency(order.totalAmount)}
@@ -62,7 +70,7 @@ export default function PaymentConfirmationPage() {
           </div>
           <div className="flex justify-between gap-4">
             <span className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D]">
-              Shipping Destination
+              Delivering To
             </span>
             <span className="text-[#141413] text-right font-medium">
               {order.shippingAddress?.city}, {order.shippingAddress?.state}

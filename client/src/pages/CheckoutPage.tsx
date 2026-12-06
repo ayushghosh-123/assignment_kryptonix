@@ -189,8 +189,8 @@ export default function CheckoutPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b border-[#D6D4CC]">
         <div>
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            PATTERN // FULFILLMENT &amp; PAYMENT
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Secure Checkout
           </span>
           <h1 className="mt-1 font-display text-3xl font-bold text-[#141413]">Checkout</h1>
         </div>
@@ -209,13 +209,21 @@ export default function CheckoutPage() {
         </div>
       )}
 
-      <form onSubmit={handleCheckout} className="grid lg:grid-cols-12 gap-8" noValidate>
-        <div className="lg:col-span-8 bg-white border border-[#D6D4CC] p-6 sm:p-8 space-y-6">
-          <div className="flex items-center gap-2 pb-4 border-b border-[#D6D4CC]">
-            <MapPin className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
-            <h2 className="font-display text-lg font-bold text-[#141413]">
-              01. Shipping Destination
-            </h2>
+      <form onSubmit={handleCheckout} className="grid grid-cols-1 lg:grid-cols-12 gap-8" noValidate>
+        <div className="lg:col-span-8 min-w-0 bg-white border border-[#D6D4CC] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D6D4CC]">
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
+              <h2 className="font-display text-lg font-bold text-[#141413]">
+                01. Shipping Address
+              </h2>
+            </div>
+            <Link
+              to="/account"
+              className="text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D] hover:text-[#141413] underline underline-offset-4"
+            >
+              Address Book
+            </Link>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
@@ -307,26 +315,26 @@ export default function CheckoutPage() {
             <div className="flex items-center gap-2 mb-3">
               <CreditCard className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <h2 className="font-display text-lg font-bold text-[#141413]">
-                02. Payment Authorization
+                02. Payment Method
               </h2>
             </div>
             <div className="border border-[#141413]/20 bg-[#F7F6F2] p-4 flex items-start gap-3">
               <Lock className="w-4 h-4 text-[#E84C2B] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#141413]">
-                  Razorpay Test-Mode Gateway
+                  Razorpay Secure Checkout
                 </p>
-                <p className="text-xs text-[#4A4A46] mt-1">
-                  All prices, stock levels, and payment signatures are validated directly against the server and persisted in MongoDB.
+                <p className="text-xs text-[#4A4A46] mt-1 leading-relaxed">
+                  Pay smoothly via UPI, RuPay, cards, or netbanking. All transactions are TLS encrypted and never stored on our servers.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        <aside className="lg:col-span-4 bg-white border border-[#D6D4CC] p-6 h-fit sticky top-24">
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
-            MANIFEST ({items.length})
+        <aside className="lg:col-span-4 min-w-0 bg-white border border-[#D6D4CC] p-6 h-fit lg:sticky lg:top-24">
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Order Summary ({items.length})
           </span>
           <h2 className="font-display text-xl font-bold text-[#141413] mt-1 mb-4">Order Items</h2>
 

@@ -18,6 +18,7 @@ export interface StoreUser {
   email: string;
   role: UserRole;
   addresses?: ShippingAddress[];
+  createdAt?: string;
 }
 
 export interface StoreProduct {

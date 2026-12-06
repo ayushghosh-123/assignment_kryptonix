@@ -66,27 +66,27 @@ export default function LoginPage() {
       <div className="grid md:grid-cols-12 border border-[#D6D4CC] bg-white">
         <div className="md:col-span-5 bg-[#141413] text-[#F7F6F2] p-8 sm:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#2D2D2A]">
           <div>
-            <span className="inline-block px-2.5 py-1 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-widest">
-              PATTERN // ACCESS
+            <span className="inline-block px-2.5 py-1 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-[0.16em]">
+              MEMBER SIGN IN
             </span>
             <h1 className="mt-5 font-display text-3xl font-bold leading-tight">
-              Welcome back to the studio catalog.
+              Welcome back to Pattern.
             </h1>
-            <p className="mt-3 text-sm text-[#9E9C95] leading-relaxed">
-              Sign in with your customer or administrator credentials to manage products, cart selections, and Razorpay orders.
+            <p className="mt-3 text-sm text-[#B8B5AC] leading-relaxed">
+              Sign in to access your saved shopping bag, stored shipping addresses, and order history.
             </p>
           </div>
 
           <div className="mt-10 pt-6 border-t border-[#2D2D2A] space-y-2 text-[11px] font-mono-tech uppercase tracking-wider text-[#9E9C95]">
-            <p>· Encrypted HTTP-Only JWT Session</p>
-            <p>· Real-Time Bag Synchronization</p>
-            <p>· Order Status &amp; Payment Ledger</p>
+            <p>· Synced Shopping Bag</p>
+            <p>· Saved Delivery Addresses</p>
+            <p>· Order Tracking &amp; Invoices</p>
           </div>
         </div>
 
         <div className="md:col-span-7 p-8 sm:p-10">
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            PATTERN // AUTHENTICATE
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            ACCOUNT SIGN IN
           </span>
           <h2 className="font-display text-2xl font-bold text-[#141413] mt-1">
             Sign in to continue

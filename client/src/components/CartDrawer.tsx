@@ -58,8 +58,8 @@ export default function CartDrawer() {
           >
             <div className="px-6 py-4 border-b border-[#D6D4CC] bg-white flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D] block">
-                  Selection // Spec
+                <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D] block">
+                  Shopping Bag
                 </span>
                 <h2 className="font-display text-lg font-bold text-[#141413]">
                   Your Bag ({String(cart.totalItems || 0).padStart(2, '0')})

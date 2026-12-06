@@ -85,14 +85,14 @@ export default function OrderDetailPage() {
       <div className="mt-5 bg-white border border-[#D6D4CC] p-6 sm:p-8 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D6D4CC] pb-5">
           <div>
-            <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-              ORDER RECORD
+            <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+              Order Summary
             </span>
             <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141413] font-mono-tech mt-1">
-              {order._id}
+              #{order._id.slice(-8).toUpperCase()}
             </h1>
-            <p className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D] mt-1.5">
-              Placed on {formatDate(order.createdAt)}
+            <p className="text-xs font-mono-tech text-[#71716D] mt-1.5 break-all">
+              Placed on {formatDate(order.createdAt)} · Ref {order._id}
             </p>
           </div>
           <div className="flex gap-2">
@@ -107,7 +107,7 @@ export default function OrderDetailPage() {
 
         <div className="space-y-3">
           <h2 className="text-xs font-mono-tech uppercase tracking-widest text-[#71716D]">
-            Items Purchased
+            Items Ordered
           </h2>
           {order.items?.map((item, idx) => (
             <div

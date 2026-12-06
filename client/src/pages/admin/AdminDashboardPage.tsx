@@ -76,14 +76,14 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
         <div>
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            PATTERN // OPS METRICS
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            Store Operations
           </span>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#141413]">
             Operations Overview
           </h1>
           <p className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D] mt-1">
-            Live Revenue, Catalog Inventory &amp; Order Ledger
+            Revenue, Catalog Stock &amp; Fulfillment Status
           </p>
         </div>
         <Link to="/admin/products/new">

@@ -66,27 +66,27 @@ export default function RegisterPage() {
       <div className="grid md:grid-cols-12 border border-[#D6D4CC] bg-white">
         <div className="md:col-span-5 bg-[#141413] text-[#F7F6F2] p-8 sm:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#2D2D2A]">
           <div>
-            <span className="inline-block px-2.5 py-1 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-widest">
-              PATTERN // MEMBERSHIP
+            <span className="inline-block px-2.5 py-1 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-[0.16em]">
+              NEW ACCOUNT
             </span>
             <h1 className="mt-5 font-display text-3xl font-bold leading-tight">
-              Create your member dossier.
+              Create your Pattern account.
             </h1>
-            <p className="mt-3 text-sm text-[#9E9C95] leading-relaxed">
-              Immediate access to architectural product listings, persisted shopping cart, and Razorpay checkout.
+            <p className="mt-3 text-sm text-[#B8B5AC] leading-relaxed">
+              Save delivery destinations, switch product finishes, and pay quickly via UPI, cards, or netbanking.
             </p>
           </div>
 
           <div className="mt-10 pt-6 border-t border-[#2D2D2A] space-y-2 text-[11px] font-mono-tech uppercase tracking-wider text-[#9E9C95]">
-            <p>· Direct Catalog Entry</p>
-            <p>· Saved Delivery Addresses</p>
-            <p>· Verified Digital Receipts</p>
+            <p>· Full Colorway &amp; Spec Access</p>
+            <p>· Multiple Saved Addresses</p>
+            <p>· Instant Order Confirmation</p>
           </div>
         </div>
 
         <div className="md:col-span-7 p-8 sm:p-10">
-          <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#E84C2B]">
-            PATTERN // REGISTER
+          <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
+            CREATE ACCOUNT
           </span>
           <h2 className="font-display text-2xl font-bold text-[#141413] mt-1">
             Create your account
