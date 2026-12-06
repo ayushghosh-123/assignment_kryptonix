@@ -1,0 +1,19 @@
+# Dependencies and build artifacts
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+dist/
+build/
+
+# Local environment files (configure production values in Vercel Project Settings)
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+
+# Local tooling / browser test artifacts
+.playwright-mcp/
+*.log
