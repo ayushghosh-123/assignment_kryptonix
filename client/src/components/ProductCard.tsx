@@ -13,7 +13,7 @@ interface ProductCardProps {
   index?: number;
 }
 
-export default function ProductCard({ product, index }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
   const { user, addToCart, cartMutating, setCartDrawerOpen, showToast } = useApp();
   const navigate = useNavigate();
   const details = getProductExtendedDetails(product);
@@ -33,7 +33,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
   const outOfStock = product.stock <= 0;
   const lowStock = product.stock > 0 && product.stock <= 6;
   const discountPct =
-    details.mrp > product.price
+    details.mrp && details.mrp > product.price
       ? Math.round(((details.mrp - product.price) / details.mrp) * 100)
       : 0;
 
@@ -80,9 +80,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
     >
       <div>
         <div className="px-4 py-2.5 border-b border-[#EAE8E0] flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
-          <span>
-            {index !== undefined ? `PTN-${String(index + 1).padStart(2, '0')}` : product.category}
-          </span>
+          <span>{product.category}</span>
           <span
             className={
               outOfStock
@@ -93,9 +91,9 @@ export default function ProductCard({ product, index }: ProductCardProps) {
             }
           >
             {outOfStock
-              ? 'SOLD OUT'
+              ? 'OUT OF STOCK'
               : lowStock
-                ? `FEW LEFT · ${product.stock}`
+                ? `LOW STOCK · ${product.stock}`
                 : `IN STOCK · ${product.stock}`}
           </span>
         </div>
@@ -107,7 +105,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
         >
           <motion.img
             src={displayedImage}
-            alt={`${product.name} in ${activeColor?.name || 'Studio Finish'}`}
+            alt={`${product.name} in ${activeColor?.name || product.category}`}
             onError={() => setFallbackImage(FALLBACK_PRODUCT_IMAGE)}
             whileHover={{ scale: 1.04 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -144,10 +142,12 @@ export default function ProductCard({ product, index }: ProductCardProps) {
           <span className="text-[10px] font-mono-tech text-[#E84C2B] uppercase tracking-widest">
             {product.category}
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono-tech text-[#4A4A46]">
-            <Star className="w-3 h-3 fill-[#E84C2B] text-[#E84C2B]" aria-hidden="true" />
-            {details.rating.toFixed(1)}
-          </span>
+          {typeof details.rating === 'number' && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-mono-tech text-[#4A4A46]">
+              <Star className="w-3 h-3 fill-[#E84C2B] text-[#E84C2B]" aria-hidden="true" />
+              {details.rating.toFixed(1)}
+            </span>
+          )}
         </div>
 
         <Link
@@ -190,7 +190,8 @@ export default function ProductCard({ product, index }: ProductCardProps) {
             </span>
           </div>
           <p className="text-[11px] font-mono-tech text-[#71716D]">
-            {details.colors.length} finishes · {details.options.length} {details.optionLabel.toLowerCase()} choices
+            {details.colors.length} {details.colors.length === 1 ? 'finish' : 'finishes'} · {details.options.length}{' '}
+            {details.optionLabel.toLowerCase()}
           </p>
         </div>
 
@@ -199,7 +200,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
             <span className="text-sm font-mono-tech font-bold text-[#141413]">
               {formatCurrency(product.price)}
             </span>
-            {details.mrp > product.price && (
+            {details.mrp && details.mrp > product.price && (
               <span className="text-[11px] font-mono-tech text-[#71716D] line-through">
                 {formatCurrency(details.mrp)}
               </span>

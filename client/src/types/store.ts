@@ -70,9 +70,9 @@ export interface ExtendedCatalogDetails {
   brand: string;
   sku: string;
   tagline: string;
-  rating: number;
-  reviewCount: number;
-  mrp: number;
+  rating?: number;
+  reviewCount?: number;
+  mrp?: number;
   gallery: string[];
   colors: ProductColorOption[];
   optionLabel: string;

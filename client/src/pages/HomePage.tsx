@@ -20,36 +20,14 @@ export default function HomePage() {
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-        heroTl
-          .fromTo('.hero-badge', { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 0)
-          .fromTo(
-            '.hero-line',
-            { yPercent: 100, opacity: 0 },
-            { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.09 },
-            0.06
-          )
-          .fromTo('.hero-sub', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.24)
-          .fromTo(
-            '.hero-cta',
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.4, stagger: 0.07 },
-            0.32
-          )
-          .fromTo(
-            '.hero-media',
-            { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.04, opacity: 0.85 },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              scale: 1,
-              opacity: 1,
-              duration: 0.7,
-              ease: 'expo.out',
-              stagger: 0.12,
-            },
-            0.1
-          );
+        // Animate subtle vertical settle without hiding above-the-fold hero content at opacity 0.
+        gsap.from('.hero-line, .hero-sub, .hero-cta', {
+          y: 10,
+          duration: 0.32,
+          stagger: 0.04,
+          ease: 'power2.out',
+          clearProps: 'transform',
+        });
 
         gsap.from('.discipline-card', {
           y: 14,
@@ -93,29 +71,29 @@ export default function HomePage() {
               <div className="hero-badge flex items-center gap-2.5 mb-6">
                 <span className="w-1.5 h-1.5 bg-[#E84C2B] inline-block" aria-hidden="true" />
                 <span className="text-[11px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                  STUDIO ARCHIVE · 08 OBJECTS · INR PRICING
+                  CURRENT COLLECTION · INR
                 </span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl xl:text-[60px] font-bold tracking-tight leading-[0.98] text-[#141413]">
                 <span className="block overflow-hidden">
-                  <span className="hero-line block">Tools in </span>
+                  <span className="hero-line block">Everyday goods</span>
                 </span>
                 <span className="block overflow-hidden">
                   <span className="hero-line block">
+                    in{' '}
                     <span className="font-editorial italic font-normal text-[#E84C2B] pr-2">
                       aluminum,
-                    </span>{' '}
-                    merino,
+                    </span>
                   </span>
                 </span>
                 <span className="block overflow-hidden">
-                  <span className="hero-line block">&amp; stoneware.</span>
+                  <span className="hero-line block">merino &amp; stoneware.</span>
                 </span>
               </h1>
 
               <p className="hero-sub mt-5 text-sm sm:text-base text-[#4A4A46] max-w-lg leading-relaxed">
-                Eight functional pieces for desk, brew bar, and daily commute—from CNC 75% gasket keyboards to 900D monsoon-ready packs.
+                Audio hardware, mechanical keyboards, weather-resistant packs, merino knitwear, footwear, and tableware priced in INR.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -135,16 +113,16 @@ export default function HomePage() {
 
             <div className="mt-8 lg:mt-14 pt-4 lg:pt-5 border-t border-[#D6D4CC] grid grid-cols-3 gap-3 sm:gap-4 text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D]">
               <div>
-                <p className="text-[#141413] font-semibold">Substrates</p>
+                <p className="text-[#141413] font-semibold">Materials</p>
                 <p className="mt-1">Steel · Ripstop · Merino</p>
               </div>
               <div>
-                <p className="text-[#141413] font-semibold">Pricing</p>
+                <p className="text-[#141413] font-semibold">Price Range</p>
                 <p className="mt-1">₹2,299 – ₹12,999</p>
               </div>
               <div>
-                <p className="text-[#141413] font-semibold">Dispatch</p>
-                <p className="mt-1">UPI · 48h Ship</p>
+                <p className="text-[#141413] font-semibold">Fulfillment</p>
+                <p className="mt-1">UPI · 24–48h Dispatch</p>
               </div>
             </div>
           </div>
@@ -155,12 +133,14 @@ export default function HomePage() {
                 <img
                   src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80"
                   alt="Chrono Minimalist Analog Watch in 316L Stainless Steel & Saddle Leather"
+                  fetchPriority="high"
+                  decoding="async"
                   onLoad={() => ScrollTrigger.refresh()}
                   className="w-full h-full object-cover"
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-2 text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-                <span className="truncate">Fig. 01 · 316L Watch</span>
+                <span className="truncate">Chrono Analog Watch</span>
                 <span className="text-[#141413] shrink-0">₹6,499</span>
               </figcaption>
             </figure>
@@ -170,12 +150,14 @@ export default function HomePage() {
                 <img
                   src={SHOWCASE_PRODUCTS[6].image}
                   alt="Merino Essential 12-Gauge Crewneck Sweater"
+                  fetchPriority="high"
+                  decoding="async"
                   onLoad={() => ScrollTrigger.refresh()}
                   className="w-full h-full object-cover"
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-2 text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-                <span className="truncate">Fig. 02 · Merino Knit</span>
+                <span className="truncate">Merino Crewneck Sweater</span>
                 <span className="text-[#141413] shrink-0">₹3,499</span>
               </figcaption>
             </figure>
@@ -183,27 +165,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Category Index (4 Disciplines) */}
+      {/* 2. Product Categories */}
       <section className="border-b border-[#D6D4CC] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x border-[#D6D4CC]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
             <div>
               <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                INDEX // 04 LINES
+                CATEGORIES
               </span>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
-                Wardrobe, transit, brew, and desk.
+                Core product lines.
               </h2>
             </div>
             <p className="text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-              In stock at our Kolkata dispatch hub
+              Tracked pan-India dispatch
             </p>
           </div>
 
           <div className="disciplines-grid grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#D6D4CC] border border-[#D6D4CC] mt-8">
             {LANDING_DISCIPLINES.map((item) => (
               <article
-                key={item.code}
+                key={item.title}
                 className="discipline-card bg-[#F7F6F2] flex flex-col justify-between min-w-0"
               >
                 <div className="aspect-[4/3] bg-[#EAE8E0] overflow-hidden">
@@ -217,9 +199,7 @@ export default function HomePage() {
                 <div className="p-3.5 sm:p-5 border-t border-[#D6D4CC] flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-                      <span>
-                        {item.code} · {item.categoryTag}
-                      </span>
+                      <span>{item.categoryTag}</span>
                     </div>
                     <h3 className="mt-1.5 font-display text-sm sm:text-lg font-bold text-[#141413]">
                       {item.title}
@@ -236,16 +216,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Flagship Hardware Benchmark */}
+      {/* 3. Featured Hardware */}
       <section className="flagship-section border-b border-[#D6D4CC] bg-[#F7F6F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x border-[#D6D4CC]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
             <div>
               <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                BENCHMARK // DESK &amp; AUDIO
+                FEATURED HARDWARE
               </span>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
-                Built for eight-hour desks and five-hour flights.
+                Precision audio and input hardware.
               </h2>
             </div>
             <Link
@@ -253,7 +233,7 @@ export default function HomePage() {
               state={location.state}
               className="text-xs font-mono-tech uppercase tracking-wider text-[#141413] hover:text-[#E84C2B] underline underline-offset-4 transition-colors"
             >
-              Inspect full colorways &amp; specs →
+              Sign in to view specifications
             </Link>
           </div>
 
@@ -339,30 +319,30 @@ export default function HomePage() {
                 />
               </div>
               <p className="text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D] flex items-center justify-between gap-4">
-                <span>900D Recycled Ripstop · YKK AquaGuard®</span>
-                <span className="text-[#141413]">Urban Commuter 22L</span>
+                <span>900D Recycled Ripstop · YKK AquaGuard</span>
+                <span className="text-[#141413]">Urban Commuter Backpack</span>
               </p>
             </div>
 
             <div className="lg:col-span-7 min-w-0 py-10 lg:py-14 lg:pl-12 flex flex-col justify-between gap-8">
               <div>
                 <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                  PROVENANCE // RAW SUBSTRATES
+                  MATERIALS &amp; CONSTRUCTION
                 </span>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-[#141413]">
-                  Honest materials that wear in, not out.
+                  Material standards across every line.
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-[#4A4A46] max-w-2xl leading-relaxed">
-                  Selected for Indian monsoon resilience, studio longevity, and how each surface feels in hand after years of daily use.
+                  Each material is specified for long-term reliability across daily commuting, workspace setup, and humid conditions.
                 </p>
               </div>
 
               <div className="divide-y divide-[#D6D4CC] border-y border-[#D6D4CC]">
                 {LANDING_PROVENANCE.map((row) => (
-                  <div key={row.code} className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div key={row.label} className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <div className="sm:col-span-4">
                       <span className="text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-                        {row.code} · {row.label}
+                        {row.label}
                       </span>
                     </div>
                     <div className="sm:col-span-8">
@@ -379,20 +359,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Complete Archive Preview Strip (Remaining 4 SKUs) */}
+      {/* 5. Selected Catalog Items */}
       <section className="border-b border-[#D6D4CC] bg-[#F7F6F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x border-[#D6D4CC]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
             <div>
               <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                COMPLETE EDITION // IN STOCK
+                SELECTED CATALOG
               </span>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
-                Four everyday counterparts, priced transparently in INR.
+                Additional releases available in the store.
               </h2>
             </div>
             <p className="text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-              GST inclusive · Ready to dispatch
+              GST inclusive pricing · Ready to ship
             </p>
           </div>
 
@@ -437,7 +417,7 @@ export default function HomePage() {
                       ))}
                     </div>
                     <span className="text-[10px] font-mono-tech uppercase tracking-wider text-[#71716D] group-hover:text-[#141413]">
-                      Sign in →
+                      View product
                     </span>
                   </div>
                 </div>
@@ -447,19 +427,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Member Access & Fulfillment Clarity */}
+      {/* 6. Account Access & Checkout */}
       <section className="bg-[#141413] text-[#F7F6F2] border-b border-[#2D2D2A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-x border-[#2D2D2A]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 min-w-0">
               <span className="text-[10px] font-mono-tech uppercase tracking-[0.18em] text-[#9E9C95]">
-                MEMBER STOREFRONT · UPI &amp; CARD CHECKOUT
+                ACCOUNT ACCESS · UPI &amp; CARD CHECKOUT
               </span>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Free member account. Direct INR checkout.
+                Member checkout and order tracking.
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#B8B5AC] max-w-2xl leading-relaxed">
-                Sign in to switch colorways, check real-time studio inventory, save delivery addresses, and settle orders cleanly via Razorpay UPI, RuPay, cards, or netbanking.
+                Sign in to browse the full catalog, select finishes, manage saved shipping addresses, and complete payment via Razorpay using UPI, RuPay, cards, or netbanking.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-mono-tech uppercase tracking-wider text-[#9E9C95]">
@@ -467,7 +447,7 @@ export default function HomePage() {
                 <span aria-hidden="true">·</span>
                 <span>24–48h Tracked Dispatch</span>
                 <span aria-hidden="true">·</span>
-                <span>14-Day Unworn Exchanges</span>
+                <span>14-Day Return Policy</span>
               </div>
             </div>
 

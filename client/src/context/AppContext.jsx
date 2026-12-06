@@ -6,10 +6,37 @@ import { cartService } from '../services/cartService';
 const AppContext = createContext(null);
 
 const EMPTY_CART = { items: [], totalItems: 0, subtotal: 0 };
+const AUTH_HINT_KEY = 'pattern_auth_hint';
+
+const hasAuthHint = () => {
+  try {
+    return window.localStorage.getItem(AUTH_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+const setAuthHint = (active) => {
+  try {
+    if (active) {
+      window.localStorage.setItem(AUTH_HINT_KEY, '1');
+    } else {
+      window.localStorage.removeItem(AUTH_HINT_KEY);
+    }
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+};
+
+const isGuestEntryPath = () => {
+  if (typeof window === 'undefined') return true;
+  const path = window.location.pathname;
+  return path === '/' || path === '/login' || path === '/register';
+};
 
 export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(() => hasAuthHint() || !isGuestEntryPath());
   const [cart, setCart] = useState(EMPTY_CART);
   const [cartLoading, setCartLoading] = useState(false);
   const [cartMutating, setCartMutating] = useState(false);
@@ -40,6 +67,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
+      setAuthHint(false);
       setUser(null);
       setCart(EMPTY_CART);
       showToast('Session expired. Please sign in again.', 'error');
@@ -52,11 +80,15 @@ export function AppProvider({ children }) {
       try {
         const data = await authService.getMe();
         if (!active) return;
-        setUser(data.user || null);
-        if (data.user) {
-          await refreshCart();
+        const resolvedUser = data.user || null;
+        setAuthHint(Boolean(resolvedUser));
+        setUser(resolvedUser);
+        if (resolvedUser) {
+          // Fetch cart asynchronously so route rendering is never blocked behind cart hydration.
+          void refreshCart();
         }
       } catch {
+        setAuthHint(false);
         if (active) {
           setUser(null);
           setCart(EMPTY_CART);
@@ -81,22 +113,25 @@ export function AppProvider({ children }) {
 
   const login = async (credentials, pendingProduct = null) => {
     const data = await authService.login(credentials);
+    setAuthHint(true);
+    setUser(data.user);
     if (pendingProduct) {
       try {
         await addItemWithAuth(pendingProduct, 1);
       } catch {
-        await refreshCart();
+        void refreshCart();
       }
     } else {
-      await refreshCart();
+      void refreshCart();
     }
-    setUser(data.user);
     showToast(`Welcome back, ${data.user.name}`);
     return data.user;
   };
 
   const register = async (payload, pendingProduct = null) => {
     const data = await authService.register(payload);
+    setAuthHint(true);
+    setUser(data.user);
     if (pendingProduct) {
       try {
         await addItemWithAuth(pendingProduct, 1);
@@ -106,7 +141,6 @@ export function AppProvider({ children }) {
     } else {
       setCart(EMPTY_CART);
     }
-    setUser(data.user);
     showToast('Account created successfully');
     return data.user;
   };
@@ -116,6 +150,7 @@ export function AppProvider({ children }) {
     try {
       await authService.logout();
     } finally {
+      setAuthHint(false);
       setUser(null);
       setCart(EMPTY_CART);
       setLastConfirmedOrder(null);

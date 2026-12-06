@@ -26,7 +26,7 @@ export default function CartPage() {
       <div className="max-w-7xl mx-auto px-4 py-12">
         <EmptyState
           title="Your shopping bag is empty"
-          description="Explore our catalog or sign in to synchronize your saved items."
+          description="Browse the catalog or sign in to view your saved shopping bag."
           actionLabel="Explore Catalog"
           actionTo="/products"
         />
@@ -53,7 +53,7 @@ export default function CartPage() {
       <div className="max-w-7xl mx-auto px-4 py-12">
         <EmptyState
           title="Your shopping bag is empty"
-          description="Browse our curated catalog and add items to begin checkout."
+          description="Browse the catalog and add items to begin checkout."
           actionLabel="Explore Catalog"
           actionTo="/products"
         />

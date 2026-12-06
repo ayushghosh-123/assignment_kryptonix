@@ -13,5 +13,5 @@ export const authService = {
   login: (payload: { email: string; password: string }) =>
     api.post<AuthResponse>('/auth/login', payload),
   logout: () => api.post<{ success?: boolean; message?: string }>('/auth/logout'),
-  getMe: () => api.get<AuthResponse>('/auth/me', { skipAuthRedirect: true }),
+  getMe: () => api.get<AuthResponse>('/auth/me', { skipAuthRedirect: true, timeout: 4000 }),
 };

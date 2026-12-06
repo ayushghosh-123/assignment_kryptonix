@@ -8,7 +8,6 @@ import {
   Package,
   Pencil,
   Plus,
-  ShieldCheck,
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -23,7 +22,7 @@ import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
 import type { ShippingAddress, StoreOrder } from '../types/store';
 
-type SectionId = 'identity' | 'addresses' | 'orders' | 'session';
+type SectionId = 'identity' | 'addresses' | 'orders';
 
 const NAV_SECTIONS: ReadonlyArray<{ id: SectionId; code: string; label: string }> = [
   { id: 'identity', code: '01', label: 'Identity' },
@@ -232,7 +231,7 @@ export default function ProfilePage() {
       setEditingIdentity(false);
       setIdentitySavedNotice(true);
       setTimeout(() => setIdentitySavedNotice(false), 2600);
-      showToast('Member identity updated');
+      showToast('Account profile updated');
     } catch (err) {
       const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
       setNameError(msg || 'Unable to update your name.');
@@ -418,7 +417,7 @@ export default function ProfilePage() {
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#141413] truncate">{user.name}</p>
                   <p className="text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D]">
-                    {user.role === 'admin' ? 'Studio Admin' : 'Verified Member'}
+                    {user.role === 'admin' ? 'Administrator' : 'Customer Account'}
                   </p>
                 </div>
               </div>
@@ -477,13 +476,13 @@ export default function ProfilePage() {
             >
               <div className="md:col-span-4 min-w-0 space-y-1.5">
                 <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D] block">
-                  01 // IDENTITY
+                  Account Profile
                 </span>
                 <h2 className="font-display text-lg font-bold text-[#141413]">
                   Personal Information
                 </h2>
                 <p className="text-xs text-[#71716D] leading-relaxed">
-                  Primary display name and verified sign-in identifier used across orders and receipts.
+                  Display name and registered email address used for orders and invoices.
                 </p>
               </div>
 
@@ -614,7 +613,7 @@ export default function ProfilePage() {
             >
               <div className="md:col-span-4 min-w-0 space-y-2">
                 <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D] block">
-                  02 // LOGISTICS
+                  Delivery Addresses
                 </span>
                 <h2 className="font-display text-lg font-bold text-[#141413]">Address Book</h2>
                 <p className="text-xs text-[#71716D] leading-relaxed">
@@ -765,7 +764,7 @@ export default function ProfilePage() {
             >
               <div className="md:col-span-4 min-w-0 space-y-2">
                 <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D] block">
-                  03 // ORDERS
+                  Order Records
                 </span>
                 <h2 className="font-display text-lg font-bold text-[#141413]">Recent Orders</h2>
                 <p className="text-xs text-[#71716D] leading-relaxed">
@@ -794,7 +793,7 @@ export default function ProfilePage() {
                       No orders placed yet
                     </p>
                     <p className="text-xs text-[#71716D] mt-1">
-                      Completed purchases and Razorpay receipts will appear in your archive.
+                      Completed purchases and payment receipts will appear in your order history.
                     </p>
                     <div className="mt-5">
                       <Link to="/products">

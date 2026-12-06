@@ -110,7 +110,7 @@ export default function CheckoutPage() {
         amount: razorpayOrder.amount,
         currency: razorpayOrder.currency,
         name: 'PATTERN Commerce',
-        description: 'Order Payment (Test Mode)',
+        description: 'PATTERN Order Payment',
         order_id: razorpayOrder.id,
         prefill: {
           name: address.fullName.trim(),
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <h2 className="font-display text-lg font-bold text-[#141413]">
-                01. Shipping Address
+                Shipping Address
               </h2>
             </div>
             <Link
@@ -315,7 +315,7 @@ export default function CheckoutPage() {
             <div className="flex items-center gap-2 mb-3">
               <CreditCard className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <h2 className="font-display text-lg font-bold text-[#141413]">
-                02. Payment Method
+                Payment Method
               </h2>
             </div>
             <div className="border border-[#141413]/20 bg-[#F7F6F2] p-4 flex items-start gap-3">
@@ -325,7 +325,7 @@ export default function CheckoutPage() {
                   Razorpay Secure Checkout
                 </p>
                 <p className="text-xs text-[#4A4A46] mt-1 leading-relaxed">
-                  Pay smoothly via UPI, RuPay, cards, or netbanking. All transactions are TLS encrypted and never stored on our servers.
+                  Pay via UPI, RuPay, credit or debit cards, or netbanking through Razorpay. Payment details are encrypted in transit and handled directly by Razorpay.
                 </p>
               </div>
             </div>

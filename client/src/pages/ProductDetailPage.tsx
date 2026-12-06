@@ -44,9 +44,9 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  const [pincode, setPincode] = useState('700016');
+  const [pincode, setPincode] = useState('');
   const [deliveryStatus, setDeliveryStatus] = useState<string>(
-    'Estimated delivery to 700016 in 2–4 business days (Complimentary dispatch).'
+    'Enter a 6-digit Indian PIN code to check estimated delivery.'
   );
 
   const loadProduct = useCallback(async () => {
@@ -222,7 +222,7 @@ export default function ProductDetailPage() {
 
   const outOfStock = product.stock <= 0;
   const discountPct =
-    details.mrp > product.price
+    details.mrp && details.mrp > product.price
       ? Math.round(((details.mrp - product.price) / details.mrp) * 100)
       : 0;
   const activeOptionObj =
@@ -305,7 +305,7 @@ export default function ProductDetailPage() {
               />
 
               <span className="absolute top-3.5 left-3.5 bg-[#141413]/92 text-[#F7F6F2] px-3 py-1 text-[10px] font-mono-tech uppercase tracking-widest">
-                VIEW {String(activeImageIdx + 1).padStart(2, '0')} /{' '}
+                {String(activeImageIdx + 1).padStart(2, '0')} /{' '}
                 {String(galleryImages.length).padStart(2, '0')} · {activeColor?.name || product.category}
               </span>
 
@@ -338,10 +338,10 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Studio Figure Bar */}
+          {/* Gallery Reference Bar */}
           <div className="pt-3 border-t border-[#D6D4CC] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech uppercase tracking-wider text-[#71716D]">
             <span>SKU: {dynamicSku}</span>
-            <span>{activeColor?.availabilityNote || 'Studio Quality Verified'}</span>
+            <span>{activeColor?.availabilityNote || (outOfStock ? 'Out of stock' : 'In stock')}</span>
           </div>
         </div>
 
@@ -364,24 +364,26 @@ export default function ProductDetailPage() {
               </h1>
               <p className="mt-1.5 text-sm text-[#4A4A46] leading-snug">{details.tagline}</p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-mono-tech">
-                <div className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#F7F6F2] border border-[#D6D4CC] text-[#141413] font-semibold">
-                  <Star className="w-3.5 h-3.5 fill-[#E84C2B] text-[#E84C2B]" aria-hidden="true" />
-                  <span>{details.rating.toFixed(1)}</span>
+              {typeof details.rating === 'number' && details.reviewCount ? (
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-mono-tech">
+                  <div className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#F7F6F2] border border-[#D6D4CC] text-[#141413] font-semibold">
+                    <Star className="w-3.5 h-3.5 fill-[#E84C2B] text-[#E84C2B]" aria-hidden="true" />
+                    <span>{details.rating.toFixed(1)}</span>
+                  </div>
+                  <a href="#reviews" className="text-[#4A4A46] hover:text-[#E84C2B] underline underline-offset-4">
+                    {details.reviewCount} customer reviews
+                  </a>
                 </div>
-                <a href="#reviews" className="text-[#4A4A46] hover:text-[#E84C2B] underline underline-offset-4">
-                  {details.reviewCount} verified buyer reviews
-                </a>
-              </div>
+              ) : null}
             </div>
 
-            {/* Price Block (Amazon-grade clarity) */}
+            {/* Price Block */}
             <div className="py-4 border-y border-[#D6D4CC]">
               <div className="flex flex-wrap items-baseline gap-3">
                 <p className="font-mono-tech text-3xl font-bold text-[#141413]">
                   {formatCurrency(product.price)}
                 </p>
-                {details.mrp > product.price && (
+                {details.mrp && details.mrp > product.price && (
                   <>
                     <span className="font-mono-tech text-sm text-[#71716D] line-through">
                       M.R.P. {formatCurrency(details.mrp)}
@@ -600,21 +602,21 @@ export default function ProductDetailPage() {
             <div className="flex flex-col gap-1">
               <Truck className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <span className="font-mono-tech uppercase font-semibold text-[#141413]">
-                48h Dispatch
+                24–48h Dispatch
               </span>
-              <span className="text-[#71716D]">Ships from Kolkata</span>
+              <span className="text-[#71716D]">Pan-India courier</span>
             </div>
             <div className="flex flex-col gap-1">
               <RotateCcw className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <span className="font-mono-tech uppercase font-semibold text-[#141413]">
                 14-Day Return
               </span>
-              <span className="text-[#71716D]">Easy exchanges</span>
+              <span className="text-[#71716D]">Unused exchanges</span>
             </div>
             <div className="flex flex-col gap-1">
               <ShieldCheck className="w-4 h-4 text-[#E84C2B]" aria-hidden="true" />
               <span className="font-mono-tech uppercase font-semibold text-[#141413]">
-                Razorpay Safe
+                Razorpay Checkout
               </span>
               <span className="text-[#71716D]">UPI &amp; cards</span>
             </div>
@@ -626,10 +628,10 @@ export default function ProductDetailPage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 border border-[#D6D4CC] bg-white">
         <div className="lg:col-span-6 min-w-0 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#D6D4CC]">
           <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-            01 · Overview
+            Overview
           </span>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-[#141413]">
-            Design &amp; Key Highlights
+            Product Overview
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#4A4A46] leading-relaxed">
             {product.description}
@@ -649,7 +651,7 @@ export default function ProductDetailPage() {
 
         <div className="lg:col-span-6 min-w-0 p-6 sm:p-10 bg-[#F7F6F2]/40">
           <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-            02 · Specifications
+            Specifications
           </span>
           <h2 className="mt-1.5 font-display text-2xl font-bold text-[#141413]">
             Technical Specifications
@@ -694,16 +696,18 @@ export default function ProductDetailPage() {
           <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#D6D4CC]">
             <div>
               <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                03 · Verified Buyers
+                Customer Feedback
               </span>
               <h2 className="mt-1 font-display text-2xl font-bold text-[#141413]">
-                Customer Reviews ({details.reviewCount})
+                Customer Reviews{details.reviewCount ? ` (${details.reviewCount})` : ''}
               </h2>
             </div>
-            <div className="flex items-center gap-2 px-3.5 py-2 bg-[#F7F6F2] border border-[#D6D4CC] font-mono-tech text-xs font-bold text-[#141413]">
-              <Star className="w-4 h-4 fill-[#E84C2B] text-[#E84C2B]" aria-hidden="true" />
-              <span>{details.rating.toFixed(1)} OUT OF 5.0</span>
-            </div>
+            {typeof details.rating === 'number' && (
+              <div className="flex items-center gap-2 px-3.5 py-2 bg-[#F7F6F2] border border-[#D6D4CC] font-mono-tech text-xs font-bold text-[#141413]">
+                <Star className="w-4 h-4 fill-[#E84C2B] text-[#E84C2B]" aria-hidden="true" />
+                <span>{details.rating.toFixed(1)} OUT OF 5.0</span>
+              </div>
+            )}
           </div>
 
           <div className="mt-6 grid md:grid-cols-2 gap-4">
@@ -723,9 +727,11 @@ export default function ProductDetailPage() {
                         />
                       ))}
                     </div>
-                    <span className="text-[10px] font-mono-tech uppercase tracking-wider text-emerald-800 bg-emerald-950/8 border border-emerald-800/20 px-2 py-0.5">
-                      Verified Buyer
-                    </span>
+                    {review.verified && (
+                      <span className="text-[10px] font-mono-tech uppercase tracking-wider text-emerald-800 bg-emerald-950/8 border border-emerald-800/20 px-2 py-0.5">
+                        Verified Purchase
+                      </span>
+                    )}
                   </div>
                   <p className="text-sm text-[#141413] leading-relaxed">
                     &ldquo;{review.comment}&rdquo;
@@ -752,10 +758,10 @@ export default function ProductDetailPage() {
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#D6D4CC] pb-4">
             <div>
               <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-                Pairs Well With
+                Catalog
               </span>
               <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#141413]">
-                You May Also Need
+                Related Products
               </h2>
             </div>
             <Link

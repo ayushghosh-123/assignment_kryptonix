@@ -80,8 +80,8 @@ export default function CartDrawer() {
                 <div className="flex items-center justify-between text-[11px] font-mono-tech uppercase tracking-wider text-[#141413] mb-1.5">
                   <span>
                     {remainingForFreeShipping === 0
-                      ? 'Complimentary express dispatch unlocked'
-                      : `${formatCurrency(remainingForFreeShipping)} away from free dispatch`}
+                      ? 'Complimentary India shipping unlocked'
+                      : `${formatCurrency(remainingForFreeShipping)} remaining for free shipping`}
                   </span>
                   <span>{progressPct}%</span>
                 </div>

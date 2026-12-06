@@ -34,7 +34,7 @@ export default function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141413]">
       <div className="bg-[#141413] text-[#F7F6F2] border-b border-[#2D2D2A] text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-[0.14em] py-2 px-4 text-center">
-        PATTERN — COMPLIMENTARY INDIA SHIPPING ON ORDERS OVER ₹2,999
+        COMPLIMENTARY INDIA SHIPPING ON ORDERS OVER ₹2,999
       </div>
 
       <header
@@ -255,7 +255,7 @@ export default function MainLayout() {
           <div>
             <p className="font-display text-lg font-bold tracking-tight text-white">PATTERN</p>
             <p className="mt-3 text-[#9E9C95] leading-relaxed normal-case font-sans text-sm max-w-xs">
-              Everyday essentials crafted in anodized aluminum, Australian merino, 900D ripstop, and glazed stoneware.
+              Audio hardware, knitwear, footwear, accessories, and home goods priced transparently in INR.
             </p>
           </div>
           <div className="space-y-2.5 text-[#B8B6AE]">
@@ -276,9 +276,9 @@ export default function MainLayout() {
           </div>
           <div className="space-y-2.5 text-[#B8B6AE]">
             <p className="text-white mb-3">Customer Care</p>
-            <p>24–48h Tracked India Dispatch</p>
-            <p>UPI, Cards &amp; Netbanking via Razorpay</p>
-            <p>14-Day Unworn Exchanges</p>
+            <p>1–2 Business Day India Dispatch</p>
+            <p>Payments Powered by Razorpay</p>
+            <p>14-Day Return &amp; Exchange Policy</p>
             <p className="pt-2 text-[#71716D]">© {new Date().getFullYear()} PATTERN COMMERCE</p>
           </div>
         </div>

@@ -66,10 +66,10 @@ export default function AdminDashboardPage() {
   }
 
   const metrics = [
-    { code: 'REV', label: 'Gross Revenue', value: formatCurrency(stats.totalRevenue), accent: 'text-emerald-900' },
-    { code: 'ORD', label: 'Total Orders', value: String(stats.totalOrders ?? 0).padStart(2, '0'), accent: 'text-[#141413]' },
-    { code: 'SKU', label: 'Active Products', value: String(stats.totalProducts ?? 0).padStart(2, '0'), accent: 'text-[#141413]' },
-    { code: 'PND', label: 'Pending Fulfillment', value: String(stats.pendingOrders ?? 0).padStart(2, '0'), accent: 'text-[#E84C2B]' },
+    { label: 'Gross Revenue', value: formatCurrency(stats.totalRevenue), accent: 'text-emerald-900' },
+    { label: 'Total Orders', value: String(stats.totalOrders ?? 0).padStart(2, '0'), accent: 'text-[#141413]' },
+    { label: 'Active Products', value: String(stats.totalProducts ?? 0).padStart(2, '0'), accent: 'text-[#141413]' },
+    { label: 'Pending Fulfillment', value: String(stats.pendingOrders ?? 0).padStart(2, '0'), accent: 'text-[#E84C2B]' },
   ];
 
   return (
@@ -97,10 +97,9 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D6D4CC] border border-[#D6D4CC]">
         {metrics.map((m) => (
           <div key={m.label} className="bg-white p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
-              <span>{m.label}</span>
-              <span>{m.code}</span>
-            </div>
+            <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#71716D]">
+              {m.label}
+            </span>
             <p className={`mt-4 font-mono-tech text-2xl sm:text-3xl font-bold ${m.accent}`}>
               {m.value}
             </p>

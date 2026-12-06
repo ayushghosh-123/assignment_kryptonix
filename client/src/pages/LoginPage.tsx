@@ -67,10 +67,10 @@ export default function LoginPage() {
         <div className="md:col-span-5 bg-[#141413] text-[#F7F6F2] p-8 sm:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#2D2D2A]">
           <div>
             <span className="inline-block px-2.5 py-1 bg-[#E84C2B] text-white text-[10px] font-mono-tech uppercase tracking-[0.16em]">
-              MEMBER SIGN IN
+              CUSTOMER PORTAL
             </span>
             <h1 className="mt-5 font-display text-3xl font-bold leading-tight">
-              Welcome back to Pattern.
+              Sign in to PATTERN.
             </h1>
             <p className="mt-3 text-sm text-[#B8B5AC] leading-relaxed">
               Sign in to access your saved shopping bag, stored shipping addresses, and order history.
@@ -126,7 +126,7 @@ export default function LoginPage() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder="Email address"
                   className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#141413] focus:outline-none transition-colors"
                 />
               </div>

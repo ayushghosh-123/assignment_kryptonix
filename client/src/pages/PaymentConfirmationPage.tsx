@@ -33,10 +33,10 @@ export default function PaymentConfirmationPage() {
 
         <Badge variant="success">Payment Confirmed</Badge>
         <h1 className="mt-4 font-display text-2xl sm:text-3xl font-bold text-[#141413]">
-          Thank you — your order is confirmed.
+          Your order is confirmed.
         </h1>
         <p className="mt-2 text-sm text-[#4A4A46]">
-          Order <span className="font-mono-tech font-semibold text-[#141413]">#{order._id.slice(-8).toUpperCase()}</span> placed on {formatDate(order.createdAt)}. We&apos;ll prepare your items for dispatch within 24–48 hours.
+          Order <span className="font-mono-tech font-semibold text-[#141413]">#{order._id.slice(-8).toUpperCase()}</span> placed on {formatDate(order.createdAt)}. Your items are scheduled for dispatch within 1–2 business days.
         </p>
 
         <div className="mt-8 bg-[#F7F6F2] border border-[#D6D4CC] p-5 text-left text-sm space-y-3">

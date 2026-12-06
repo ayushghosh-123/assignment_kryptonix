@@ -86,7 +86,7 @@ export default function AdminProductsPage() {
       {products.length === 0 ? (
         <EmptyState
           title="No products in catalog"
-          description="Create your first product release to publish it to the storefront."
+          description="Add a product to publish it to the storefront catalog."
           actionLabel="Create Product"
           actionTo="/admin/products/new"
         />

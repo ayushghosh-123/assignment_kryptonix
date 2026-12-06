@@ -70,10 +70,10 @@ export default function RegisterPage() {
               NEW ACCOUNT
             </span>
             <h1 className="mt-5 font-display text-3xl font-bold leading-tight">
-              Create your Pattern account.
+              Create your PATTERN account.
             </h1>
             <p className="mt-3 text-sm text-[#B8B5AC] leading-relaxed">
-              Save delivery destinations, switch product finishes, and pay quickly via UPI, cards, or netbanking.
+              Save delivery addresses, select product finishes, and pay securely via UPI, cards, or netbanking.
             </p>
           </div>
 
@@ -123,7 +123,7 @@ export default function RegisterPage() {
                   autoComplete="name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Ayush Sharma"
+                  placeholder="Full name"
                   className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#141413] focus:outline-none"
                 />
               </div>
@@ -145,7 +145,7 @@ export default function RegisterPage() {
                   autoComplete="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@example.com"
+                  placeholder="Email address"
                   className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#141413] focus:outline-none"
                 />
               </div>
@@ -168,7 +168,7 @@ export default function RegisterPage() {
                     autoComplete="new-password"
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    placeholder="Min 6 chars"
+                    placeholder="Minimum 6 characters"
                     className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#141413] focus:outline-none"
                   />
                 </div>
@@ -190,7 +190,7 @@ export default function RegisterPage() {
                     autoComplete="new-password"
                     value={form.confirmPassword}
                     onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-                    placeholder="Repeat password"
+                    placeholder="Re-enter password"
                     className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#141413] focus:outline-none"
                   />
                 </div>

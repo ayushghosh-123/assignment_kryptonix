@@ -27,7 +27,7 @@ export default function AdminLayout() {
             <span className="w-7 h-7 bg-[#E84C2B] text-white flex items-center justify-center text-xs font-mono-tech">
               P/
             </span>
-            <span>PATTERN // OPS</span>
+            <span>PATTERN ADMIN</span>
           </Link>
         </div>
 
@@ -70,7 +70,7 @@ export default function AdminLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         <header className="h-16 bg-white border-b border-[#D6D4CC] px-6 flex items-center justify-between">
           <p className="text-xs font-mono-tech uppercase tracking-widest text-[#71716D]">
-            Studio Inventory &amp; Fulfillment Management
+            Inventory &amp; Fulfillment Management
           </p>
           <Link
             to="/products"

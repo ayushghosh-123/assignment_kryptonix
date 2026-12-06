@@ -175,7 +175,7 @@ export default function AdminProductFormPage() {
               id="prod-name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="e.g. Heavyweight Merino Overshirt"
+              placeholder="Enter product name"
               className={inputClass}
             />
             {errors.name && <p className="mt-1 text-xs text-rose-700">{errors.name}</p>}

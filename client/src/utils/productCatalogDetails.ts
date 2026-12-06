@@ -2,12 +2,9 @@ import type { ExtendedCatalogDetails, StoreProduct } from '../types/store';
 
 const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
   'AeroPulse Wireless ANC Headphones': {
-    brand: 'PATTERN // AUDIO',
+    brand: 'PATTERN ELECTRONICS',
     sku: 'PTN-AUD-101',
-    tagline: 'Hybrid -42dB active noise cancellation with 42-hour battery & lossless USB-C DAC',
-    rating: 4.9,
-    reviewCount: 164,
-    mrp: 15499,
+    tagline: 'Hybrid -42dB active noise cancellation with 42-hour battery life and USB-C DAC input',
     gallery: [
       'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1766338055425-e150dec44af8?auto=format&fit=crop&w=900&q=80',
@@ -22,7 +19,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'BLK',
-        availabilityNote: 'In stock · Ships in 24h',
+        availabilityNote: 'In stock',
       },
       {
         id: 'warm-sand',
@@ -31,16 +28,16 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1766338055425-e150dec44af8?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'SND',
-        availabilityNote: 'In stock · Ready to ship',
+        availabilityNote: 'In stock',
       },
       {
         id: 'ivory-cream',
-        name: 'Studio Ivory',
+        name: 'Ivory Stone',
         hex: '#EAE5DA',
         image:
           'https://images.unsplash.com/photo-1766338055584-5ffe426a7e57?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'IVR',
-        availabilityNote: 'Low batch allocation',
+        availabilityNote: 'In stock',
       },
       {
         id: 'champagne-gold',
@@ -49,21 +46,21 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1545127398-14699f92334b?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'GLD',
-        availabilityNote: 'Limited anodized finish',
+        availabilityNote: 'In stock',
       },
     ],
     optionLabel: 'Ear Cushion Kit',
     optionGuide: 'Interchangeable magnetic acoustic pads',
     options: [
-      { value: 'protein-leather', label: 'Protein Leather', note: 'Best isolation', available: true },
-      { value: 'perforated-velour', label: 'Acoustic Velour', note: 'Cooler fit', available: true },
-      { value: 'studio-bundle', label: 'Both Pads + Case', note: 'Studio edition', available: true },
+      { value: 'protein-leather', label: 'Protein Leather', note: 'Acoustic isolation', available: true },
+      { value: 'perforated-velour', label: 'Acoustic Velour', note: 'Breathable fit', available: true },
+      { value: 'leather-and-velour', label: 'Dual Pad Kit', note: 'Both cushion sets', available: true },
     ],
     highlights: [
-      'Custom 40mm beryllium-coated dynamic drivers tuned for flat, fatigue-free listening',
-      'Four-mic hybrid feedforward/feedback ANC cuts cabin and traffic noise by up to 42dB',
-      'Rapid 10-minute USB-C charge yields 6 hours of playback; 42 hours on full charge',
-      'Multipoint Bluetooth 5.3 pairs laptop and phone simultaneously with zero dropout',
+      '40mm beryllium-coated dynamic drivers tuned for accurate frequency response',
+      'Four-microphone hybrid ANC reduces ambient cabin and traffic noise by up to 42dB',
+      '10-minute USB-C fast charge provides 6 hours of playback; 42 hours total battery life',
+      'Multipoint Bluetooth 5.3 maintains simultaneous connections across laptop and phone',
     ],
     specs: [
       { label: 'Driver Size', value: '40mm Beryllium Dynamic' },
@@ -72,44 +69,18 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       { label: 'Codecs', value: 'LDAC, AAC, SBC, USB-C 24-bit/96kHz' },
       { label: 'Weight', value: '258g (Headphone only)' },
       { label: 'Materials', value: 'CNC Aluminum Yoke, Memory Foam' },
-      { label: 'In the Box', value: 'Hard Case, USB-C Cable, 3.5mm Aux' },
-      { label: 'Warranty', value: '2 Years Pattern India Warranty' },
+      { label: 'In the Box', value: 'Carry Case, USB-C Cable, 3.5mm Aux Cable' },
+      { label: 'Warranty', value: '2-Year Standard Warranty' },
     ],
-    reviews: [
-      {
-        id: 'rev-101-1',
-        author: 'Rohan Kulkarni',
-        city: 'Pune',
-        rating: 5,
-        verified: true,
-        date: '28 Nov 2026',
-        variantUsed: 'Obsidian Matte Black · Protein Leather',
-        comment:
-          'Clamping force hits a great balance for 5-hour flights and coding blocks. USB-C DAC mode cleanly beats Bluetooth on studio monitors.',
-      },
-      {
-        id: 'rev-101-2',
-        author: 'Nandini Rao',
-        city: 'Bengaluru',
-        rating: 5,
-        verified: true,
-        date: '19 Nov 2026',
-        variantUsed: 'Warm Sandstone · Acoustic Velour',
-        comment:
-          'Neutral mids with zero muddy bass bloat. The physical volume wheel on the earcup feels much better than capacitive touch.',
-      },
-    ],
-    shippingEstimate: 'Free express dispatch in 24–48 hours',
-    returnPolicy: '14-day hassle-free exchange or refund in original seal',
+    reviews: [],
+    shippingEstimate: 'Complimentary dispatch within 24–48 hours',
+    returnPolicy: '14-day return or exchange in unused condition',
   },
 
   'Strider Knit Running Sneakers': {
-    brand: 'PATTERN // FOOTWEAR',
+    brand: 'PATTERN FOOTWEAR',
     sku: 'PTN-FTW-102',
-    tagline: 'One-piece 3D breathable warp-knit trainer with dual-density EVA propulsion sole',
-    rating: 4.7,
-    reviewCount: 218,
-    mrp: 5999,
+    tagline: 'Breathable 3D warp-knit trainer with dual-density EVA cushioning',
     gallery: [
       'https://images.unsplash.com/photo-1746206673199-5b75dcec1018?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1597892657493-6847b9640bac?auto=format&fit=crop&w=900&q=80',
@@ -124,7 +95,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'CRM',
-        availabilityNote: 'Popular shade · Ships in 24h',
+        availabilityNote: 'In stock',
       },
       {
         id: 'chalk-white',
@@ -146,12 +117,12 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
       {
         id: 'cobalt-blue',
-        name: 'Cobalt / Chalk',
+        name: 'Cobalt & Chalk',
         hex: '#28559A',
         image:
           'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'CBL',
-        availabilityNote: 'Few pairs left',
+        availabilityNote: 'In stock',
       },
     ],
     optionLabel: 'Footwear Size (UK / India)',
@@ -164,43 +135,28 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       { value: 'UK-11', label: 'UK 11', note: '29.2 cm', available: true },
     ],
     highlights: [
-      'Seamless recycled yarn upper eliminates forefoot hotspots and reduces break-in time',
-      'Dual-density nitrogen-infused midsole softens heel strike without losing toe-off snap',
-      'Anatomical molded heel counter locks ankle alignment during lateral pivots and sprints',
-      'Machine-washable OrthoLite antimicrobial sockliner',
+      'One-piece recycled yarn upper reduces seam friction across high-flex forefoot zones',
+      'Dual-density nitrogen-infused EVA midsole balances impact absorption and stability',
+      'Molded internal heel counter supports ankle alignment during road runs',
+      'Removable antimicrobial OrthoLite insole',
     ],
     specs: [
       { label: 'Upper Construction', value: '3D Engineered Recycled Polyester Knit' },
       { label: 'Midsole Compound', value: 'Dual-Density Nitrogen EVA' },
-      { label: 'Outsole', value: 'High-Abrasion Blown Carbon Rubber' },
+      { label: 'Outsole', value: 'High-Abrasion Carbon Rubber' },
       { label: 'Heel-to-Toe Drop', value: '8mm (Stack: 30mm / 22mm)' },
       { label: 'Weight', value: '242g per shoe (UK 9)' },
       { label: 'Care', value: 'Remove insole, cold gentle wash, air dry' },
     ],
-    reviews: [
-      {
-        id: 'rev-102-1',
-        author: 'Kabir Mehta',
-        city: 'Mumbai',
-        rating: 5,
-        verified: true,
-        date: '02 Dec 2026',
-        variantUsed: 'Cloud White · UK 9',
-        comment:
-          'Light enough for 10K tempo runs along Marine Drive and breathable in humid weather. True to standard UK sizing.',
-      },
-    ],
+    reviews: [],
     shippingEstimate: 'Complimentary delivery within 2–4 business days',
     returnPolicy: '14-day unworn size exchange & full refund',
   },
 
   'Chrono Minimalist Analog Watch': {
-    brand: 'PATTERN // HOROLOGY',
+    brand: 'PATTERN ACCESSORIES',
     sku: 'PTN-HOR-103',
-    tagline: 'Sapphire-crystal dress timepiece in brushed 316L steel with Italian calfskin strap',
-    rating: 4.9,
-    reviewCount: 94,
-    mrp: 7999,
+    tagline: 'Sapphire-crystal wristwatch in brushed 316L steel with Italian calfskin strap',
     gallery: [
       'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80',
@@ -215,7 +171,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'GLC',
-        availabilityNote: 'Ships in 24h',
+        availabilityNote: 'In stock',
       },
       {
         id: 'saddle-cognac',
@@ -233,7 +189,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1590995505834-e5380bba1865?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'STL',
-        availabilityNote: 'Low stock',
+        availabilityNote: 'In stock',
       },
       {
         id: 'alabaster-dial',
@@ -246,50 +202,35 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
     ],
     optionLabel: 'Case Diameter',
-    optionGuide: '38mm classic cuff fit · 42mm modern stance',
+    optionGuide: '38mm classic cuff fit · 42mm standard diameter',
     options: [
-      { value: '38mm', label: '38mm Case', note: 'Slender wrist / formal', available: true },
-      { value: '42mm', label: '42mm Case', note: 'Balanced everyday dial', available: true },
+      { value: '38mm', label: '38mm Case', note: 'Slender wrist profile', available: true },
+      { value: '42mm', label: '42mm Case', note: 'Standard everyday dial', available: true },
     ],
     highlights: [
-      'Domed sapphire crystal with inner anti-reflective coating resists keys and daily knocks',
-      'Ultra-slim 7.4mm 316L stainless steel case slides cleanly under tailored shirt cuffs',
-      'Precision Japanese Miyota 2035 quartz movement with 36-month battery endurance',
-      'Tool-free spring-bar strap swaps between leather and fluoroelastomer in 10 seconds',
+      'Domed sapphire crystal with inner anti-reflective coating resists everyday scratches',
+      'Slim 7.4mm brushed 316L stainless steel case fits easily under buttoned cuffs',
+      'Japanese Miyota 2035 quartz movement with 36-month battery life',
+      'Tool-free 20mm spring-bar pins allow fast strap changes',
     ],
     specs: [
       { label: 'Case Material', value: 'Brushed 316L Surgical Stainless Steel' },
-      { label: 'Crystal', value: 'Scratch-Proof Domed Sapphire' },
-      { label: 'Movement', value: 'Miyota 2035 High-Accuracy Quartz' },
+      { label: 'Crystal', value: 'Domed Sapphire Crystal' },
+      { label: 'Movement', value: 'Miyota 2035 Japanese Quartz' },
       { label: 'Water Resistance', value: '5 ATM / 50 Meters' },
       { label: 'Lug Width', value: '20mm Quick-Release Pins' },
       { label: 'Case Thickness', value: '7.4mm' },
-      { label: 'Warranty', value: '2 Years Movement & Seal Warranty' },
+      { label: 'Warranty', value: '2-Year Movement & Seal Warranty' },
     ],
-    reviews: [
-      {
-        id: 'rev-103-1',
-        author: 'Arjun Sengupta',
-        city: 'Kolkata',
-        rating: 5,
-        verified: true,
-        date: '01 Dec 2026',
-        variantUsed: 'Saddle Tan Leather · 38mm Case',
-        comment:
-          'Cleanest dress watch dial under ₹10,000. Zero logos cluttering the face and sapphire stays spotless.',
-      },
-    ],
-    shippingEstimate: 'Free insured courier · Ships within 24 hours',
+    reviews: [],
+    shippingEstimate: 'Complimentary insured dispatch within 24 hours',
     returnPolicy: '14-day unworn return with protective film intact',
   },
 
   'Lumina Mechanical Wireless Keyboard': {
-    brand: 'PATTERN // HARDWARE',
+    brand: 'PATTERN ELECTRONICS',
     sku: 'PTN-DSK-104',
-    tagline: '75% CNC aluminum gasket-mount wireless mechanical board with hot-swap PCB',
-    rating: 4.9,
-    reviewCount: 189,
-    mrp: 10999,
+    tagline: '75% CNC aluminum gasket-mount wireless mechanical keyboard with hot-swap PCB',
     gallery: [
       'https://images.unsplash.com/photo-1760348213199-cb69ddf323d3?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1777259113729-9bda92fb8ce8?auto=format&fit=crop&w=900&q=80',
@@ -299,16 +240,16 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
     colors: [
       {
         id: 'studio-vermilion',
-        name: 'Carbon / Vermilion Accent',
+        name: 'Carbon & Vermilion Accent',
         hex: '#E84C2B',
         image:
           'https://images.unsplash.com/photo-1760348213199-cb69ddf323d3?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'VRM',
-        availabilityNote: 'Signature studio colorway',
+        availabilityNote: 'In stock',
       },
       {
         id: 'chalk-blue',
-        name: 'Chalk / Slate Legend',
+        name: 'Chalk & Slate',
         hex: '#CBD5E1',
         image:
           'https://images.unsplash.com/photo-1777259113729-9bda92fb8ce8?auto=format&fit=crop&w=900&q=80',
@@ -317,7 +258,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
       {
         id: 'graphite-crimson',
-        name: 'Graphite / Scarlet',
+        name: 'Graphite & Scarlet',
         hex: '#4A4E54',
         image:
           'https://images.unsplash.com/photo-1768445386364-529daf74c7fe?auto=format&fit=crop&w=900&q=80',
@@ -326,7 +267,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
       {
         id: 'stealth-noir',
-        name: 'Matte Noir',
+        name: 'Matte Black',
         hex: '#171717',
         image:
           'https://images.unsplash.com/photo-1589578228447-e1a4e481c6c8?auto=format&fit=crop&w=900&q=80',
@@ -334,18 +275,18 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         availabilityNote: 'In stock',
       },
     ],
-    optionLabel: 'Mechanical Switch Profile',
+    optionLabel: 'Switch Profile',
     optionGuide: 'Factory pre-lubed hot-swap 5-pin sockets',
     options: [
-      { value: 'tactile-brown', label: 'Tactile Brown', note: '55g crisp bump', available: true },
-      { value: 'linear-red', label: 'Linear Red', note: '45g smooth fast', available: true },
-      { value: 'silent-tactile', label: 'Silent Tactile', note: '50g office-quiet', available: true },
+      { value: 'tactile-brown', label: 'Tactile Brown', note: '55g tactile bump', available: true },
+      { value: 'linear-red', label: 'Linear Red', note: '45g linear travel', available: true },
+      { value: 'silent-tactile', label: 'Silent Tactile', note: '50g damped travel', available: true },
     ],
     highlights: [
-      'Gasket-mounted polycarbonate plate with double Poron dampening produces clean thocky acoustics',
-      'Switches effortlessly across macOS and Windows via hardware toggle + QMK/VIA key remapping',
-      'Tri-mode wireless (1000Hz 2.4GHz dongle, 3-host Bluetooth 5.2, braided USB-C)',
-      '1.5mm thick matte PBT keycaps resist finger shine over years of coding and writing',
+      'Gasket-mounted polycarbonate plate with Poron sound-dampening foam layers',
+      'Physical macOS and Windows layout switch with QMK/VIA key remapping support',
+      'Tri-mode connectivity via 1000Hz 2.4GHz dongle, 3-host Bluetooth 5.2, and USB-C',
+      '1.5mm double-shot matte PBT keycaps resist surface wear over extended use',
     ],
     specs: [
       { label: 'Form Factor', value: '75% Exploded Arrow Cluster (84 Keys)' },
@@ -353,33 +294,18 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       { label: 'Connectivity', value: '2.4GHz Wireless, BT 5.2 (3 Devices), USB-C' },
       { label: 'Battery Capacity', value: '4,000mAh Li-Po (Up to 180h w/o Backlight)' },
       { label: 'Keycap Material', value: 'Double-Shot Matte PBT (Cherry Profile)' },
-      { label: 'Hot-Swappable', value: 'Yes — 3-Pin & 5-Pin MX Compatible' },
-      { label: 'In the Box', value: 'Keyboard, Coiled USB-C, Keycap/Switch Puller, Mac Caps' },
+      { label: 'Hot-Swappable', value: '3-Pin & 5-Pin MX Compatible' },
+      { label: 'In the Box', value: 'Keyboard, Coiled USB-C Cable, Puller, Mac Keycaps' },
     ],
-    reviews: [
-      {
-        id: 'rev-104-1',
-        author: 'Devashish Nair',
-        city: 'Hyderabad',
-        rating: 5,
-        verified: true,
-        date: '04 Dec 2026',
-        variantUsed: 'Carbon / Vermilion Accent · Tactile Brown',
-        comment:
-          'Feels solid as a brick on the desk and zero hollow ping. Pairs between MacBook Pro and desktop PC seamlessly.',
-      },
-    ],
-    shippingEstimate: 'Complimentary insured courier · Ships in 24h',
-    returnPolicy: '14-day studio trial & 1-year electronics warranty',
+    reviews: [],
+    shippingEstimate: 'Complimentary insured courier within 24 hours',
+    returnPolicy: '14-day return & 1-year hardware warranty',
   },
 
   'Nordic Ceramic Pour-Over Coffee Set': {
-    brand: 'PATTERN // HOME',
+    brand: 'PATTERN HOME',
     sku: 'PTN-HOM-105',
-    tagline: 'Hand-glazed stoneware V-cone dripper & matching thermal carafe for clean morning brews',
-    rating: 4.8,
-    reviewCount: 112,
-    mrp: 2899,
+    tagline: 'Glazed stoneware V-cone dripper and matching thermal server carafe',
     gallery: [
       'https://images.unsplash.com/photo-1758221052634-33f352d1318b?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?auto=format&fit=crop&w=900&q=80',
@@ -416,57 +342,42 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
       {
         id: 'blush-clay',
-        name: 'Terracotta Clay Glaze',
+        name: 'Terracotta Glaze',
         hex: '#DFB6B2',
         image:
           'https://images.unsplash.com/photo-1758221054731-744af4bf4d68?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'CLY',
-        availabilityNote: 'Small batch left',
+        availabilityNote: 'In stock',
       },
     ],
     optionLabel: 'Brew Volume',
     optionGuide: 'Uses standard #02 paper cone filters',
     options: [
-      { value: '450ml', label: '450ml Solo', note: '1–2 cups', available: true },
-      { value: '700ml', label: '700ml Studio', note: '2–4 cups', available: true },
+      { value: '450ml', label: '450ml Carafe', note: '1–2 cups', available: true },
+      { value: '700ml', label: '700ml Carafe', note: '2–4 cups', available: true },
     ],
     highlights: [
-      'Spiral interior ribs control water flow rate to prevent channeling or over-extraction',
-      'High-thermal mass stoneware locks brew temperature at 93°C through drawdown',
-      'Silicone cool-touch collar lets you lift and pour directly without scorched fingers',
-      'Ships plastic-free with 40 unbleached Japanese filter papers included',
+      'Spiral interior ribs maintain steady drawdown speed and prevent filter channeling',
+      'High-thermal-mass stoneware holds brew slurry temperatures consistently at 93°C',
+      'Removable silicone collar allows comfortable pouring directly from the carafe',
+      'Includes 40 unbleached Japanese #02 paper cone filters in recyclable packaging',
     ],
     specs: [
-      { label: 'Body Material', value: 'High-Fired Lead-Free Stoneware & Borosilicate' },
-      { label: 'Filter Spec', value: 'V60 #02 Size (40 Unbleached Filters Included)' },
-      { label: 'Thermal Rating', value: 'Up to 150°C Direct Kettle Pour' },
-      { label: 'Dishwasher Safe', value: 'Yes — Top & Bottom Rack Safe' },
-      { label: 'Crafted In', value: 'Jaipur Ceramic Studio, India' },
+      { label: 'Material', value: 'High-Fired Lead-Free Stoneware & Borosilicate' },
+      { label: 'Filter Compatibility', value: 'V60 #02 Cone (40 Filters Included)' },
+      { label: 'Thermal Rating', value: 'Up to 150°C Direct Pour' },
+      { label: 'Dishwasher Safe', value: 'Top & Bottom Rack Safe' },
+      { label: 'Origin', value: 'India' },
     ],
-    reviews: [
-      {
-        id: 'rev-105-1',
-        author: 'Sanya Chatterjee',
-        city: 'Kolkata',
-        rating: 5,
-        verified: true,
-        date: '30 Nov 2026',
-        variantUsed: 'Chalk Matte Glaze · 700ml Studio',
-        comment:
-          'Feels remarkably balanced in hand. Retains heat way better than thin glass drippers.',
-      },
-    ],
-    shippingEstimate: 'Foam-free recycled honeycomb box · Ships in 24–48h',
-    returnPolicy: '100% breakage replacement guarantee + 14-day returns',
+    reviews: [],
+    shippingEstimate: 'Recycled protective packaging · Ships in 24–48h',
+    returnPolicy: 'Transit breakage replacement & 14-day unused returns',
   },
 
   'Urban Commuter Weatherproof Backpack': {
-    brand: 'PATTERN // CARRY',
+    brand: 'PATTERN CARRY',
     sku: 'PTN-EDC-106',
-    tagline: 'Recycled 900D DWR ripstop nylon pack with AquaGuard zips & suspended 16" laptop vault',
-    rating: 4.8,
-    reviewCount: 147,
-    mrp: 4999,
+    tagline: 'Recycled 900D DWR ripstop nylon pack with AquaGuard zippers and 16-inch laptop sleeve',
     gallery: [
       'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1622260614927-208cfe3f5cfd?auto=format&fit=crop&w=900&q=80',
@@ -481,11 +392,11 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'NVY',
-        availabilityNote: 'Bestseller colorway · In stock',
+        availabilityNote: 'In stock',
       },
       {
         id: 'forest-olive',
-        name: 'Moss / Obsidian',
+        name: 'Moss & Obsidian',
         hex: '#36493A',
         image:
           'https://images.unsplash.com/photo-1622260614927-208cfe3f5cfd?auto=format&fit=crop&w=900&q=80',
@@ -494,7 +405,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
       {
         id: 'slate-canvas',
-        name: 'Slate Heather / Leather',
+        name: 'Slate Heather',
         hex: '#6B6E75',
         image:
           'https://images.unsplash.com/photo-1577733975197-3b950ca5cabe?auto=format&fit=crop&w=900&q=80',
@@ -508,53 +419,38 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1602845860431-35374f24f48d?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'SNA',
-        availabilityNote: 'Limited run',
+        availabilityNote: 'In stock',
       },
     ],
     optionLabel: 'Pack Capacity',
-    optionGuide: 'Cabin carry-on compliant under all Indian airlines',
+    optionGuide: 'Meets standard domestic cabin carry-on dimensions',
     options: [
       { value: '18L', label: '18L Compact', note: 'Fits 14" laptop', available: true },
-      { value: '22L', label: '22L Commuter', note: 'Fits 16" laptop + weekend', available: true },
+      { value: '22L', label: '22L Commuter', note: 'Fits 16" laptop', available: true },
     ],
     highlights: [
-      'PFC-free DWR finish shrugs off monsoon downpours while YKK AquaGuard zips seal laptop bay',
-      'Elevated false-bottom sleeve protects up to 16-inch MacBook Pro from hard floor drops',
-      'Dual hidden side pockets swallow a 750ml insulated bottle or compact tripod cleanly',
-      'Contoured dual-density EVA shoulder harness & luggage roller pass-through panel',
+      'PFC-free DWR weather-resistant finish and YKK AquaGuard zippers protect contents in rain',
+      'Suspended padded laptop compartment shields devices up to 16 inches from base impacts',
+      'Dual concealed side sleeves accommodate a 750ml bottle or compact umbrella',
+      'Contoured EVA shoulder straps and rear luggage pass-through strap',
     ],
     specs: [
       { label: 'Exterior Shell', value: '900D 100% Recycled Ripstop Nylon' },
-      { label: 'Lining', value: 'High-Visibility 210D Ripstop Silver' },
-      { label: 'Zippers & Hardware', value: 'YKK AquaGuard® & Duraflex Buckles' },
+      { label: 'Interior Lining', value: '210D Light-Grey Ripstop Nylon' },
+      { label: 'Zippers & Hardware', value: 'YKK AquaGuard & Duraflex Buckles' },
       { label: 'Dimensions (22L)', value: '48cm × 31cm × 16cm' },
       { label: 'Empty Weight', value: '890g' },
-      { label: 'Warranty', value: '3-Year Stitching & Hardware Guarantee' },
+      { label: 'Warranty', value: '3-Year Seam & Hardware Warranty' },
     ],
-    reviews: [
-      {
-        id: 'rev-106-1',
-        author: 'Vikram Deshmukh',
-        city: 'Pune',
-        rating: 5,
-        verified: true,
-        date: '05 Dec 2026',
-        variantUsed: 'Midnight Navy · 22L Commuter',
-        comment:
-          'Stands upright on its own even when half full and kept my laptop bone-dry during heavy rain commute.',
-      },
-    ],
-    shippingEstimate: 'Complimentary express shipping · Ships within 24h',
+    reviews: [],
+    shippingEstimate: 'Complimentary express shipping within 24 hours',
     returnPolicy: '14-day unused return + 3-year seam warranty',
   },
 
   'Merino Essential Crewneck Sweater': {
-    brand: 'PATTERN // APPAREL',
+    brand: 'PATTERN APPAREL',
     sku: 'PTN-APP-107',
-    tagline: '12-gauge 100% Australian extra-fine merino wool knit with linked architectural shoulder seams',
-    rating: 4.9,
-    reviewCount: 83,
-    mrp: 4499,
+    tagline: '12-gauge 100% Australian extra-fine merino wool sweater with linked shoulder seams',
     gallery: [
       'https://images.unsplash.com/photo-1773747310662-e7cc9e681226?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1773747203295-dc002c421c33?auto=format&fit=crop&w=900&q=80',
@@ -578,7 +474,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1773747203295-dc002c421c33?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'RST',
-        availabilityNote: 'Low stock · 3 units',
+        availabilityNote: 'In stock',
       },
       {
         id: 'heather-stone',
@@ -600,7 +496,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       },
     ],
     optionLabel: 'Apparel Size',
-    optionGuide: 'Model is 6\'0" wearing Size M · Tailored regular block',
+    optionGuide: 'Regular fit · True to size',
     options: [
       { value: 'S', label: 'S', note: 'Chest 38"', available: true },
       { value: 'M', label: 'M', note: 'Chest 40"', available: true },
@@ -608,42 +504,27 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       { value: 'XL', label: 'XL', note: 'Chest 44"', available: true },
     ],
     highlights: [
-      'Spun from 19.5-micron Woolmark-certified extra-fine merino that feels itch-free on bare skin',
-      '2-ply twisted yarn resists pilling on sleeves and backpack friction zones',
-      '2x2 ribbed cuffs and hem recover elasticity without flaring after repeated wear',
-      'Naturally breathable and odor-resistant across AC offices and cool evenings',
+      'Knitted from 19.5-micron Woolmark-certified extra-fine merino wool for next-to-skin comfort',
+      '2-ply high-twist yarn minimizes surface pilling at high-friction areas',
+      '2x2 ribbed collar, cuffs, and hem retain shape across repeated wear',
+      'Naturally breathable fiber regulates warmth in air-conditioned interiors and cool evenings',
     ],
     specs: [
       { label: 'Fiber Content', value: '100% Australian Merino Wool (19.5 Micron)' },
       { label: 'Knit Weight', value: '12-Gauge Midweight (320g)' },
-      { label: 'Collar', value: 'Double-Linked Reinforced Crewneck' },
-      { label: 'Garment Fit', value: 'Architectural Regular — True to Size' },
-      { label: 'Care Instructions', value: 'Hand Wash Cold / Dry Flat on Towel' },
+      { label: 'Collar', value: 'Double-Linked Crewneck' },
+      { label: 'Fit', value: 'Regular Fit — True to Size' },
+      { label: 'Care Instructions', value: 'Hand Wash Cold / Dry Flat' },
     ],
-    reviews: [
-      {
-        id: 'rev-107-1',
-        author: 'Ananya Bose',
-        city: 'Delhi',
-        rating: 5,
-        verified: true,
-        date: '03 Dec 2026',
-        variantUsed: 'Warm Espresso · M',
-        comment:
-          'Soft enough to wear directly over a tee without prickling. Layers cleanly under a chore coat.',
-      },
-    ],
-    shippingEstimate: 'Complimentary shipping in 48 hours',
+    reviews: [],
+    shippingEstimate: 'Complimentary shipping within 48 hours',
     returnPolicy: '14-day unworn exchange & tag-intact refund',
   },
 
   'Solstice Polarized Sunglasses': {
-    brand: 'PATTERN // OPTICS',
+    brand: 'PATTERN ACCESSORIES',
     sku: 'PTN-OPT-108',
-    tagline: 'Hand-carved Mazzucchelli-grade bio-acetate frames with polarized CR-39 UV400 lenses',
-    rating: 4.8,
-    reviewCount: 76,
-    mrp: 3699,
+    tagline: 'Hand-polished bio-acetate frames with polarized CR-39 UV400 lenses',
     gallery: [
       'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1610136649349-0f646f318053?auto=format&fit=crop&w=900&q=80',
@@ -658,7 +539,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'JET',
-        availabilityNote: 'Low stock · 4 units left',
+        availabilityNote: 'In stock',
       },
       {
         id: 'obsidian-matte',
@@ -685,7 +566,7 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
         image:
           'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
         skuSuffix: 'BRS',
-        availabilityNote: 'Seasonal edition',
+        availabilityNote: 'In stock',
       },
     ],
     optionLabel: 'Frame Width',
@@ -695,33 +576,21 @@ const PRODUCT_DETAILS_BY_NAME: Record<string, ExtendedCatalogDetails> = {
       { value: 'Wide', label: 'Wide Fit', note: '53-21-148mm', available: true },
     ],
     highlights: [
-      'CR-39 optically corrected polarized lenses eliminate road, glass, and water glare',
-      'Full-length steel wire core inside acetate temples allows custom optician heat-fitting',
-      'Riveted 5-barrel German-style hinges eliminate frame wobble over years of folding',
-      'Blocks 100% UVA & UVB radiation (UV400 / Category 3 outdoor tint)',
+      'Optically ground CR-39 polarized lenses reduce road, glass, and water glare',
+      'Embedded steel wire core allows optician temple heat-adjustment for custom fit',
+      'Riveted five-barrel stainless steel hinges maintain tension over years of folding',
+      'Full UVA and UVB protection (UV400 / Category 3 filter)',
     ],
     specs: [
       { label: 'Frame Material', value: 'Hand-Polished Cellulose Bio-Acetate' },
       { label: 'Lens Optics', value: 'CR-39 Polarized UV400 (Oleophobic Coated)' },
       { label: 'Hinges', value: '5-Barrel Riveted Stainless Steel' },
       { label: 'Dimensions (Medium)', value: '140mm Front · 50mm Lens · 20mm Bridge' },
-      { label: 'Included', value: 'Collapsible Leather Case + Cleaning Cloth' },
+      { label: 'Included', value: 'Protective Leather Case + Microfiber Cloth' },
     ],
-    reviews: [
-      {
-        id: 'rev-108-1',
-        author: 'Siddharth Rao',
-        city: 'Bengaluru',
-        rating: 5,
-        verified: true,
-        date: '02 Dec 2026',
-        variantUsed: 'Jet Black / G-15 Smoke · Medium Fit',
-        comment:
-          'Hinges feel tight and substantial with crisp polarized clarity on bright noon drives.',
-      },
-    ],
-    shippingEstimate: 'Free tracked dispatch in 24h',
-    returnPolicy: '14-day trial & frame fit adjustment eligible',
+    reviews: [],
+    shippingEstimate: 'Complimentary tracked dispatch in 24h',
+    returnPolicy: '14-day unused return & frame fit adjustment',
   },
 };
 
@@ -731,38 +600,26 @@ export function getProductExtendedDetails(product: StoreProduct): ExtendedCatalo
     return exact;
   }
 
-  // Fallback for admin-created custom products while keeping real specs & options intact
   const baseImage =
     product.image ||
     'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80';
 
   return {
-    brand: `PATTERN // ${product.category.toUpperCase()}`,
+    brand: `PATTERN ${product.category.toUpperCase()}`,
     sku: `PTN-${(product._id || product.id || '001').slice(-6).toUpperCase()}`,
-    tagline: product.description.slice(0, 110),
-    rating: 4.8,
-    reviewCount: 24,
-    mrp: Math.round((Number(product.price) || 1000) * 1.22),
+    tagline: product.description.slice(0, 120),
     gallery: [baseImage],
     colors: [
       {
-        id: 'studio-edition',
-        name: 'Studio Default Finish',
+        id: 'standard',
+        name: 'Standard Finish',
         hex: '#141413',
         image: baseImage,
         skuSuffix: 'STD',
-        availabilityNote: product.stock > 0 ? 'In stock · Ships in 48h' : 'Out of stock',
-      },
-      {
-        id: 'warm-bone',
-        name: 'Natural Bone Archive',
-        hex: '#DDD6C8',
-        image: baseImage,
-        skuSuffix: 'BON',
-        availabilityNote: 'Made-to-order batch',
+        availabilityNote: product.stock > 0 ? 'In stock' : 'Out of stock',
       },
     ],
-    optionLabel: product.category === 'Apparel' ? 'Size' : product.category === 'Footwear' ? 'UK Size' : 'Edition',
+    optionLabel: product.category === 'Apparel' ? 'Size' : product.category === 'Footwear' ? 'UK Size' : 'Specification',
     options:
       product.category === 'Apparel'
         ? [
@@ -770,23 +627,20 @@ export function getProductExtendedDetails(product: StoreProduct): ExtendedCatalo
             { value: 'M', label: 'M', available: true },
             { value: 'L', label: 'L', available: true },
           ]
-        : [
-            { value: 'Standard', label: 'Standard Spec', available: true },
-            { value: 'Gift-Box', label: 'Studio Gift Pack', available: true },
-          ],
+        : [{ value: 'Standard', label: 'Standard Edition', available: true }],
     highlights: [
-      `Authentically stocked in PATTERN // ${product.category} catalog`,
-      'Server-verified stock reservation and encrypted Razorpay checkout',
-      'Recycled plastic-free dispatch packaging from Kolkata studio',
+      `Cataloged under PATTERN ${product.category}`,
+      'Prices are inclusive of applicable GST',
+      'Insured pan-India shipping with Razorpay checkout protection',
     ],
     specs: [
       { label: 'Category', value: product.category },
-      { label: 'Availability', value: product.stock > 0 ? `${product.stock} Units` : 'Sold Out' },
-      { label: 'Dispatch SLA', value: '24–48 Business Hours' },
-      { label: 'Warranty', value: '1-Year Studio Guarantee' },
+      { label: 'Availability', value: product.stock > 0 ? `${product.stock} Units in Stock` : 'Out of Stock' },
+      { label: 'Dispatch Window', value: '1–2 Business Days' },
+      { label: 'Warranty', value: '1-Year Standard Warranty' },
     ],
     reviews: [],
-    shippingEstimate: 'Complimentary dispatch over ₹2,999',
+    shippingEstimate: 'Complimentary dispatch on orders over ₹2,999',
     returnPolicy: '14-day unworn / unused return window',
   };
 }

@@ -124,7 +124,7 @@ export default function AddressDrawer({
             <div className="px-6 py-4 border-b border-[#D6D4CC] bg-white flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#E84C2B] block">
-                  ADDRESS BOOK // {mode === 'add' ? 'NEW ENTRY' : 'UPDATE'}
+                  {mode === 'add' ? 'New Delivery Address' : 'Update Address'}
                 </span>
                 <h2
                   id="address-drawer-title"
@@ -170,7 +170,7 @@ export default function AddressDrawer({
                       autoComplete="name"
                       value={form.fullName}
                       onChange={(e) => handleFieldChange('fullName', e.target.value)}
-                      placeholder="Aarav Mehta"
+                      placeholder="Full name"
                       className={`${INPUT_CLASS} ${errors.fullName ? 'border-rose-700' : ''}`}
                     />
                     {errors.fullName && (
@@ -188,7 +188,7 @@ export default function AddressDrawer({
                       autoComplete="tel"
                       value={form.phone}
                       onChange={(e) => handleFieldChange('phone', e.target.value)}
-                      placeholder="+91 98765 43210"
+                      placeholder="+91 00000 00000"
                       className={`${INPUT_CLASS} font-mono-tech ${errors.phone ? 'border-rose-700' : ''}`}
                     />
                     {errors.phone && <p className="mt-1 text-xs text-rose-700">{errors.phone}</p>}
@@ -204,7 +204,7 @@ export default function AddressDrawer({
                     autoComplete="street-address"
                     value={form.street}
                     onChange={(e) => handleFieldChange('street', e.target.value)}
-                    placeholder="42 Park Street, Suite 3B"
+                    placeholder="House / flat, building, street"
                     className={`${INPUT_CLASS} ${errors.street ? 'border-rose-700' : ''}`}
                   />
                   {errors.street && <p className="mt-1 text-xs text-rose-700">{errors.street}</p>}
@@ -220,7 +220,7 @@ export default function AddressDrawer({
                       autoComplete="address-level2"
                       value={form.city}
                       onChange={(e) => handleFieldChange('city', e.target.value)}
-                      placeholder="Kolkata"
+                      placeholder="City"
                       className={`${INPUT_CLASS} ${errors.city ? 'border-rose-700' : ''}`}
                     />
                     {errors.city && <p className="mt-1 text-xs text-rose-700">{errors.city}</p>}
@@ -235,7 +235,7 @@ export default function AddressDrawer({
                       autoComplete="address-level1"
                       value={form.state}
                       onChange={(e) => handleFieldChange('state', e.target.value)}
-                      placeholder="West Bengal"
+                      placeholder="State"
                       className={`${INPUT_CLASS} ${errors.state ? 'border-rose-700' : ''}`}
                     />
                     {errors.state && <p className="mt-1 text-xs text-rose-700">{errors.state}</p>}
@@ -250,7 +250,7 @@ export default function AddressDrawer({
                       autoComplete="postal-code"
                       value={form.postalCode}
                       onChange={(e) => handleFieldChange('postalCode', e.target.value)}
-                      placeholder="700016"
+                      placeholder="6-digit PIN code"
                       className={`${INPUT_CLASS} font-mono-tech ${errors.postalCode ? 'border-rose-700' : ''}`}
                     />
                     {errors.postalCode && (

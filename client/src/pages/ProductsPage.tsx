@@ -21,7 +21,6 @@ export default function ProductsPage() {
 
   const [products, setProducts] = useState<StoreProduct[]>([]);
   const [pagination, setPagination] = useState({ total: 0, page: 1, totalPages: 1 });
-  const [isShowcaseMode, setIsShowcaseMode] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const filterShowcaseProducts = useCallback(() => {
@@ -46,7 +45,6 @@ export default function ProductsPage() {
     if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
     setProducts(list);
     setPagination({ total: list.length, page: 1, totalPages: 1 });
-    setIsShowcaseMode(true);
   }, [category, search, minPrice, maxPrice, sort]);
 
   const fetchProducts = useCallback(async () => {
@@ -62,7 +60,6 @@ export default function ProductsPage() {
       if (data.products && data.products.length > 0) {
         setProducts(data.products);
         setPagination(data.pagination || { total: data.products.length, page: 1, totalPages: 1 });
-        setIsShowcaseMode(false);
       } else if (!search.trim() && category === 'All' && minPrice === '' && maxPrice === '') {
         filterShowcaseProducts();
       } else {
@@ -72,7 +69,6 @@ export default function ProductsPage() {
         } else {
           setProducts([]);
           setPagination(data.pagination || { total: 0, page: 1, totalPages: 1 });
-          setIsShowcaseMode(false);
         }
       }
     } catch {
@@ -113,7 +109,7 @@ export default function ProductsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <span className="text-[10px] font-mono-tech uppercase tracking-[0.16em] text-[#71716D]">
-              Catalog // All Objects
+              Product Catalog
             </span>
             <h1 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141413]">
               All Products
@@ -121,7 +117,6 @@ export default function ProductsPage() {
             <p className="text-xs font-mono-tech uppercase tracking-wider text-[#71716D] mt-2">
               {String(pagination.total).padStart(2, '0')}{' '}
               {pagination.total === 1 ? 'Product' : 'Products'} Available · GST Inclusive Pricing
-              {isShowcaseMode ? ' · Studio Showcase' : ''}
             </p>
           </div>
 
