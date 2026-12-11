@@ -1,52 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plus } from 'lucide-react';
-import { adminService } from '../../services/adminService';
+import { useAdminDashboard } from '../../hooks';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import Badge, { getOrderStatusVariant } from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import ErrorState from '../../components/ui/ErrorState';
-import type { DashboardStats, StoreOrder } from '../../types/store';
 
 export default function AdminDashboardPage() {
-  const [stats, setStats] = useState<DashboardStats>({
-    totalRevenue: 0,
-    totalOrders: 0,
-    totalProducts: 0,
-    pendingOrders: 0,
-  });
-  const [recentOrders, setRecentOrders] = useState<StoreOrder[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadDashboard = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [statsRes, ordersRes] = await Promise.all([
-        adminService.getDashboardStats(),
-        adminService.getOrders({ page: 1, limit: 5 }),
-      ]);
-      setStats(
-        statsRes.stats || {
-          totalRevenue: 0,
-          totalOrders: 0,
-          totalProducts: 0,
-          pendingOrders: 0,
-        }
-      );
-      setRecentOrders(ordersRes.orders || []);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-      setError(msg || 'Failed to load dashboard metrics.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadDashboard();
-  }, [loadDashboard]);
+  const { stats, recentOrders, loading, error, reload: loadDashboard } = useAdminDashboard();
 
   if (loading) {
     return (

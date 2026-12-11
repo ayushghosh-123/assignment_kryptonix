@@ -10,7 +10,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp, useEscapeKey } from '../hooks';
 import { userService } from '../services/userService';
 import { orderService } from '../services/orderService';
 import { formatCurrency, formatDate } from '../utils/formatters';
@@ -120,18 +120,15 @@ export default function ProfilePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (!editingIdentity) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !savingName && user) {
-        setNameInput(user.name || '');
-        setNameError('');
-        setEditingIdentity(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [editingIdentity, savingName, user]);
+  const cancelIdentityEdit = useCallback(() => {
+    if (!savingName && user) {
+      setNameInput(user.name || '');
+      setNameError('');
+      setEditingIdentity(false);
+    }
+  }, [savingName, user]);
+
+  useEscapeKey(editingIdentity, cancelIdentityEdit);
 
   useEffect(() => {
     if (loading || !user || typeof IntersectionObserver === 'undefined') return;

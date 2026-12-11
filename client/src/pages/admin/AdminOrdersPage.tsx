@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useApp } from '../../context/AppContext';
-import { adminService } from '../../services/adminService';
+import { useCallback, useState } from 'react';
+import { useAdminOrders, useApp } from '../../hooks';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import { ORDER_STATUS_TRANSITIONS } from '../../utils/constants';
 import Badge, { getOrderStatusVariant } from '../../components/ui/Badge';
 import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
-import type { OrderStatus, StoreOrder } from '../../types/store';
+import type { OrderStatus } from '../../types/store';
 
 const ORDER_STATUSES: OrderStatus[] = [
   'pending',
@@ -18,50 +17,21 @@ const ORDER_STATUSES: OrderStatus[] = [
 
 export default function AdminOrdersPage() {
   const { showToast } = useApp();
-  const [orders, setOrders] = useState<StoreOrder[]>([]);
   const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const handleError = useCallback((msg: string) => showToast(msg, 'error'), [showToast]);
 
-  const loadOrders = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const params: { page: number; limit: number; status?: string } = { page: 1, limit: 50 };
-      if (statusFilter !== 'all') params.status = statusFilter;
-      const data = await adminService.getOrders(params);
-      setOrders(data.orders || []);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-      setError(msg || 'Failed to load orders.');
-    } finally {
-      setLoading(false);
-    }
-  }, [statusFilter]);
-
-  useEffect(() => {
-    loadOrders();
-  }, [loadOrders]);
-
-  const handleStatusChange = async (orderId: string, nextStatus: OrderStatus) => {
-    if (updatingId) return;
-    setUpdatingId(orderId);
-    try {
-      const data = await adminService.updateOrderStatus(orderId, nextStatus);
-      setOrders((prev) =>
-        prev.map((o) =>
-          o._id === orderId ? { ...o, orderStatus: data.order.orderStatus } : o
-        )
-      );
-      showToast(`Order ${orderId} updated to ${nextStatus}`);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-      showToast(msg || 'Failed to update order status', 'error');
-    } finally {
-      setUpdatingId(null);
-    }
-  };
+  const {
+    orders,
+    loading,
+    error,
+    updatingId,
+    reload: loadOrders,
+    updateOrderStatus: handleStatusChange,
+  } = useAdminOrders({
+    statusFilter,
+    onSuccess: showToast,
+    onError: handleError,
+  });
 
   if (loading) {
     return <div className="h-64 bg-white border border-[#D6D4CC] animate-pulse" />;

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks';
 import Button from '../components/ui/Button';
 import type { StoreProduct } from '../types/store';
 

@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Lock, Mail, User } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { ArrowRight, KeyRound, Lock, Mail, ShieldCheck, User } from 'lucide-react';
+import { useApp } from '../hooks';
 import Button from '../components/ui/Button';
-import type { StoreProduct } from '../types/store';
+import type { StoreProduct, UserRole } from '../types/store';
 
 interface AuthLocationState {
   from?: string;
@@ -15,7 +15,14 @@ export default function RegisterPage() {
   const { register } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    role: 'customer' as UserRole,
+    adminAuthCode: '',
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -33,6 +40,9 @@ export default function RegisterPage() {
     if (form.password !== form.confirmPassword) {
       nextErrors.confirmPassword = 'Passwords do not match.';
     }
+    if (form.role === 'admin' && !form.adminAuthCode.trim()) {
+      nextErrors.adminAuthCode = 'Admin authorization key is required.';
+    }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -44,15 +54,19 @@ export default function RegisterPage() {
     setSubmitting(true);
     setServerError('');
     try {
-      await register(
+      const registeredUser = await register(
         {
           name: form.name.trim(),
           email: form.email.trim(),
           password: form.password,
+          role: form.role,
+          ...(form.role === 'admin' ? { adminAuthCode: form.adminAuthCode.trim() } : {}),
         },
         pendingProduct || null
       );
-      navigate(from || '/products', { replace: true });
+      const target =
+        from || (registeredUser?.role === 'admin' ? '/admin' : '/products');
+      navigate(target, { replace: true });
     } catch (err) {
       const message = err instanceof Error ? err.message : (err as { message?: string })?.message;
       setServerError(message || 'Unable to register.');
@@ -199,6 +213,70 @@ export default function RegisterPage() {
                 )}
               </div>
             </div>
+
+            <div>
+              <span className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#4A4A46] mb-1.5">
+                Account Type
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setForm({ ...form, role: 'customer', adminAuthCode: '' })}
+                  className={`flex items-center justify-center gap-2 py-2.5 px-3 border text-xs font-mono-tech uppercase tracking-wider transition-colors ${
+                    form.role === 'customer'
+                      ? 'border-[#141413] bg-[#141413] text-[#F7F6F2]'
+                      : 'border-[#D6D4CC] bg-[#F7F6F2]/50 text-[#4A4A46] hover:border-[#141413]'
+                  }`}
+                >
+                  <User className="w-3.5 h-3.5" aria-hidden="true" />
+                  Customer
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setForm({ ...form, role: 'admin' })}
+                  className={`flex items-center justify-center gap-2 py-2.5 px-3 border text-xs font-mono-tech uppercase tracking-wider transition-colors ${
+                    form.role === 'admin'
+                      ? 'border-[#E84C2B] bg-[#E84C2B] text-white'
+                      : 'border-[#D6D4CC] bg-[#F7F6F2]/50 text-[#4A4A46] hover:border-[#141413]'
+                  }`}
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  Admin
+                </button>
+              </div>
+            </div>
+
+            {form.role === 'admin' && (
+              <div>
+                <label
+                  htmlFor="reg-admin-code"
+                  className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#4A4A46] mb-1"
+                >
+                  Admin Authorization Key
+                </label>
+                <div className="relative">
+                  <KeyRound
+                    className="w-4 h-4 text-[#71716D] absolute left-3.5 top-1/2 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="reg-admin-code"
+                    type="password"
+                    autoComplete="off"
+                    value={form.adminAuthCode}
+                    onChange={(e) => setForm({ ...form, adminAuthCode: e.target.value })}
+                    placeholder="Enter authorization key"
+                    className="w-full border border-[#D6D4CC] bg-[#F7F6F2]/50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#141413] focus:outline-none"
+                  />
+                </div>
+                <p className="mt-1 text-[11px] text-[#71716D]">
+                  Admin access is granted only when authorized via key or an existing admin session.
+                </p>
+                {errors.adminAuthCode && (
+                  <p className="mt-1 text-xs text-rose-700">{errors.adminAuthCode}</p>
+                )}
+              </div>
+            )}
 
             <Button type="submit" className="w-full" size="lg" disabled={submitting}>
               {submitting ? 'Creating Account...' : 'Create Account'}

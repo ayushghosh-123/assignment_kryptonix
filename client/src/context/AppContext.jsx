@@ -1,9 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useEffect, useState } from 'react';
 import { setUnauthorizedHandler } from '../services/api';
 import { authService } from '../services/authService';
 import { cartService } from '../services/cartService';
 
-const AppContext = createContext(null);
+export const AppContext = createContext(null);
 
 const EMPTY_CART = { items: [], totalItems: 0, subtotal: 0 };
 const AUTH_HINT_KEY = 'pattern_auth_hint';
@@ -250,10 +250,4 @@ export function AppProvider({ children }) {
       {children}
     </AppContext.Provider>
   );
-}
-
-export function useApp() {
-  const ctx = useContext(AppContext);
-  if (!ctx) throw new Error('useApp must be used within AppProvider');
-  return ctx;
 }

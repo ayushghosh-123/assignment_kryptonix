@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../../hooks';
 
 export default function ProtectedRoute() {
   const { user, authLoading, loggingOut } = useApp();

@@ -1,5 +1,13 @@
 import api from './api';
-import type { StoreUser } from '../types/store';
+import type { StoreUser, UserRole } from '../types/store';
+
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  role?: UserRole;
+  adminAuthCode?: string;
+}
 
 export interface AuthResponse {
   success?: boolean;
@@ -8,7 +16,7 @@ export interface AuthResponse {
 }
 
 export const authService = {
-  register: (payload: { name: string; email: string; password: string }) =>
+  register: (payload: RegisterPayload) =>
     api.post<AuthResponse>('/auth/register', payload),
   login: (payload: { email: string; password: string }) =>
     api.post<AuthResponse>('/auth/login', payload),

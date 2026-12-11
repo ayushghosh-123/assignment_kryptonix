@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Minus, Plus, ShieldCheck, Trash2 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks';
 import { formatCurrency } from '../utils/formatters';
 import { FREE_SHIPPING_THRESHOLD } from '../utils/constants';
 import Button from '../components/ui/Button';

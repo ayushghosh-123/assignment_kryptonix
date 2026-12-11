@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Check, Receipt } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';

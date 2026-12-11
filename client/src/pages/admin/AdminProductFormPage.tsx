@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Save } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../../hooks';
 import { productService } from '../../services/productService';
 import Button from '../../components/ui/Button';
 import ErrorState from '../../components/ui/ErrorState';

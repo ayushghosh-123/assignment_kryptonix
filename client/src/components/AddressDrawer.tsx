@@ -1,6 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin, X } from 'lucide-react';
+import { useEscapeKey } from '../hooks';
 import Button from './ui/Button';
 import type { ShippingAddress } from '../types/store';
 
@@ -51,16 +52,10 @@ export default function AddressDrawer({
     setErrors({});
   }, [open, initialAddress]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !saving) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, saving, onClose]);
+  const handleEscape = useCallback(() => {
+    if (!saving) onClose();
+  }, [saving, onClose]);
+  useEscapeKey(open, handleEscape);
 
   const handleFieldChange = <K extends keyof ShippingAddress>(
     field: K,

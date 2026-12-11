@@ -1,42 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { orderService } from '../services/orderService';
+import { useApp, useOrders } from '../hooks';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { FALLBACK_PRODUCT_IMAGE } from '../utils/constants';
 import Badge, { getOrderStatusVariant } from '../components/ui/Badge';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
-import type { StoreOrder } from '../types/store';
 
 export default function OrdersPage() {
   const { user } = useApp();
-  const [orders, setOrders] = useState<StoreOrder[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadOrders = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await orderService.getMyOrders({ page: 1, limit: 20 });
-      setOrders(data.orders || []);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-      setError(msg || 'Unable to fetch order history.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (user) {
-      loadOrders();
-    } else {
-      setLoading(false);
-    }
-  }, [user, loadOrders]);
+  const { orders, loading, error, reload: loadOrders } = useOrders(Boolean(user));
 
   if (!user) {
     return (

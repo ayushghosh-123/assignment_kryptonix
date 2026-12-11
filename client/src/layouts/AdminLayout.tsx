@@ -7,7 +7,7 @@ import {
   Package,
   PlusSquare,
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks';
 
 export default function AdminLayout() {
   const { toast } = useApp();

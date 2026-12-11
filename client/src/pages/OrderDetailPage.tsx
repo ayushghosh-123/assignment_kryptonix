@@ -1,44 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { orderService } from '../services/orderService';
+import { useOrderDetail } from '../hooks';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import Badge, { getOrderStatusVariant } from '../components/ui/Badge';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
-import type { StoreOrder, StorePayment } from '../types/store';
 
 export default function OrderDetailPage() {
   const { id } = useParams();
-  const [order, setOrder] = useState<StoreOrder | null>(null);
-  const [payment, setPayment] = useState<StorePayment | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadOrder = useCallback(async () => {
-    if (!id) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await orderService.getOrderById(id);
-      setOrder(data.order);
-      setPayment(data.payment || null);
-    } catch (err) {
-      const status = (err as { status?: number })?.status;
-      if (status === 404) {
-        setOrder(null);
-      } else {
-        const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-        setError(msg || 'Unable to load order details.');
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    loadOrder();
-  }, [loadOrder]);
+  const { order, payment, loading, error, reload: loadOrder } = useOrderDetail(id);
 
   if (loading) {
     return (

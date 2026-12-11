@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
-import { productService } from '../../services/productService';
+import { useAdminProducts, useApp } from '../../hooks';
 import { formatCurrency } from '../../utils/formatters';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
@@ -13,43 +12,26 @@ import type { StoreProduct } from '../../types/store';
 
 export default function AdminProductsPage() {
   const { showToast } = useApp();
-  const [products, setProducts] = useState<StoreProduct[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [productToDelete, setProductToDelete] = useState<StoreProduct | null>(null);
-  const [deleting, setDeleting] = useState(false);
+  const handleError = useCallback((msg: string) => showToast(msg, 'error'), [showToast]);
 
-  const loadProducts = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await productService.getProducts({ page: 1, limit: 100 });
-      setProducts(data.products || []);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-      setError(msg || 'Failed to load products.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadProducts();
-  }, [loadProducts]);
+  const {
+    products,
+    loading,
+    error,
+    deleting,
+    reload: loadProducts,
+    deleteProduct,
+  } = useAdminProducts({
+    onSuccess: showToast,
+    onError: handleError,
+  });
 
   const handleDelete = async () => {
-    if (!productToDelete?._id || deleting) return;
-    setDeleting(true);
-    try {
-      await productService.deleteProduct(productToDelete._id);
-      setProducts((prev) => prev.filter((p) => p._id !== productToDelete._id));
-      showToast('Product deleted successfully');
+    if (!productToDelete?._id) return;
+    const removed = await deleteProduct(productToDelete._id);
+    if (removed) {
       setProductToDelete(null);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message;
-      showToast(msg || 'Failed to delete product', 'error');
-    } finally {
-      setDeleting(false);
     }
   };
 

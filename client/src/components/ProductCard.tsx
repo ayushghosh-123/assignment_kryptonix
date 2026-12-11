@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Plus, Star } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks';
 import { formatCurrency } from '../utils/formatters';
 import { FALLBACK_PRODUCT_IMAGE } from '../utils/constants';
 import { getProductExtendedDetails } from '../utils/productCatalogDetails';

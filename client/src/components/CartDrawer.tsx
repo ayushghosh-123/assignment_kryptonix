@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp, useEscapeKey } from '../hooks';
 import { formatCurrency } from '../utils/formatters';
 import { FREE_SHIPPING_THRESHOLD } from '../utils/constants';
 import Button from './ui/Button';
@@ -18,14 +18,8 @@ export default function CartDrawer() {
     removeFromCart,
   } = useApp();
 
-  useEffect(() => {
-    if (!cartDrawerOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setCartDrawerOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [cartDrawerOpen, setCartDrawerOpen]);
+  const closeDrawer = useCallback(() => setCartDrawerOpen(false), [setCartDrawerOpen]);
+  useEscapeKey(cartDrawerOpen, closeDrawer);
 
   const items = cart.items || [];
   const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - cartSubtotal);

@@ -1,14 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { productService } from '../services/productService';
+import { useProducts } from '../hooks';
 import ProductCard from '../components/ProductCard';
 import CardSkeleton from '../components/ui/CardSkeleton';
 import EmptyState from '../components/ui/EmptyState';
 import Button from '../components/ui/Button';
 import { PRODUCT_CATEGORIES } from '../utils/constants';
-import { SHOWCASE_PRODUCTS } from '../utils/showcaseData';
-import type { StoreProduct } from '../types/store';
 
 export default function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,69 +17,14 @@ export default function ProductsPage() {
   const [sort, setSort] = useState('-createdAt');
   const [page, setPage] = useState(1);
 
-  const [products, setProducts] = useState<StoreProduct[]>([]);
-  const [pagination, setPagination] = useState({ total: 0, page: 1, totalPages: 1 });
-  const [loading, setLoading] = useState(true);
-
-  const filterShowcaseProducts = useCallback(() => {
-    let list = [...SHOWCASE_PRODUCTS];
-    if (category !== 'All') {
-      list = list.filter((p) => p.category === category);
-    }
-    if (search.trim()) {
-      const q = search.trim().toLowerCase();
-      list = list.filter(
-        (p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
-      );
-    }
-    if (minPrice !== '' && !Number.isNaN(Number(minPrice))) {
-      list = list.filter((p) => p.price >= Number(minPrice));
-    }
-    if (maxPrice !== '' && !Number.isNaN(Number(maxPrice))) {
-      list = list.filter((p) => p.price <= Number(maxPrice));
-    }
-    if (sort === 'price') list.sort((a, b) => a.price - b.price);
-    if (sort === '-price') list.sort((a, b) => b.price - a.price);
-    if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
-    setProducts(list);
-    setPagination({ total: list.length, page: 1, totalPages: 1 });
-  }, [category, search, minPrice, maxPrice, sort]);
-
-  const fetchProducts = useCallback(async () => {
-    setLoading(true);
-    try {
-      const params: Record<string, string | number> = { page, limit: 8, sort };
-      if (search.trim()) params.search = search.trim();
-      if (category !== 'All') params.category = category;
-      if (minPrice !== '') params.minPrice = minPrice;
-      if (maxPrice !== '') params.maxPrice = maxPrice;
-
-      const data = await productService.getProducts(params);
-      if (data.products && data.products.length > 0) {
-        setProducts(data.products);
-        setPagination(data.pagination || { total: data.products.length, page: 1, totalPages: 1 });
-      } else if (!search.trim() && category === 'All' && minPrice === '' && maxPrice === '') {
-        filterShowcaseProducts();
-      } else {
-        const allCheck = await productService.getProducts({ page: 1, limit: 1 });
-        if ((allCheck.pagination?.total || 0) === 0) {
-          filterShowcaseProducts();
-        } else {
-          setProducts([]);
-          setPagination(data.pagination || { total: 0, page: 1, totalPages: 1 });
-        }
-      }
-    } catch {
-      filterShowcaseProducts();
-    } finally {
-      setLoading(false);
-    }
-  }, [page, sort, search, category, minPrice, maxPrice, filterShowcaseProducts]);
-
-  useEffect(() => {
-    const timer = setTimeout(fetchProducts, 200);
-    return () => clearTimeout(timer);
-  }, [fetchProducts]);
+  const { products, pagination, loading } = useProducts({
+    page,
+    sort,
+    search,
+    category,
+    minPrice,
+    maxPrice,
+  });
 
   const handleCategoryChange = (nextCategory: string) => {
     setCategory(nextCategory);

@@ -4,4 +4,4 @@ const env = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
 };
 
-module.exports = env;
+export default env;

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CreditCard, Lock, MapPin } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../hooks';
 import { orderService } from '../services/orderService';
 import { formatCurrency } from '../utils/formatters';
 import { loadRazorpayScript } from '../utils/razorpay';

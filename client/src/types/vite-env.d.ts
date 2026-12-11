@@ -76,7 +76,13 @@ export interface AppContextValue {
     pendingProduct?: StoreProduct | null
   ) => Promise<StoreUser>;
   register: (
-    payload: { name: string; email: string; password: string },
+    payload: {
+      name: string;
+      email: string;
+      password: string;
+      role?: 'customer' | 'admin';
+      adminAuthCode?: string;
+    },
     pendingProduct?: StoreProduct | null
   ) => Promise<StoreUser>;
   logout: () => Promise<void>;
@@ -88,5 +94,7 @@ export interface AppContextValue {
 }
 
 declare module '../context/AppContext' {
-  export function useApp(): AppContextValue;
+  import type { Context, ReactNode } from 'react';
+  export const AppContext: Context<AppContextValue | null>;
+  export function AppProvider(props: { children: ReactNode }): JSX.Element;
 }
